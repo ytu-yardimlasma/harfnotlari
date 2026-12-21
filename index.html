@@ -1,0 +1,4820 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0b0c10" />
+  <title>YTÜ Yardımlaşma MMM — Harf Notu Arşivi</title>
+  <style>
+    /* =========================================================================
+       TASARIM DEĞİŞKENLERİ (SAF CSS - MOBİL ÖNCELİKLİ, HARİCİ CDN YOK)
+       ========================================================================= */
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --navy: #0f172a;
+      --navy-mid: #1e3a5f;
+      --obsidian: #0b0c10;
+      --obsidian-mid: #1b1812;
+      --gold: #d4a23c;
+      --gold-light: #f3d98b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 12px 28px rgba(15, 23, 42, 0.16);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* YÖNETİCİ MODU GÖRÜNÜRLÜĞÜ (Varsayılan: Gizli / Öğrenci Sürümü) */
+    .admin-only { display: none !important; }
+    body.admin-mode .admin-only { display: inline-flex !important; }
+    body.admin-mode .admin-only-block { display: block !important; }
+    body.admin-mode .admin-only-flex { display: flex !important; }
+    .admin-only-block, .admin-only-flex { display: none !important; }
+
+    /* =========================================================================
+       ÜST BAR (HEADER)
+       ========================================================================= */
+    .site-header {
+      background:
+        radial-gradient(circle at 12% 50%, rgba(212, 162, 60, 0.16), transparent 44%),
+        linear-gradient(135deg, var(--obsidian) 0%, var(--obsidian-mid) 100%);
+      color: #ffffff;
+      border-bottom: 3px solid var(--gold);
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    @media (min-width: 768px) {
+      .header-inner { padding: 16px 20px; }
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+    .brand-logo-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #0b0b0c;
+      border: 1.5px solid rgba(212, 162, 60, 0.78);
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(243, 217, 139, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    @media (min-width: 768px) {
+      .brand-logo-wrap { width: 56px; height: 56px; border-width: 2px; }
+    }
+    .brand-logo-img,
+    .brand-logo-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+    .brand-text {
+      min-width: 0;
+    }
+    .brand-text h1 {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.22;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    @media (min-width: 768px) {
+      .brand-text h1 { font-size: 1.18rem; gap: 8px; }
+    }
+    .header-counter {
+      font-size: 0.68rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      background: rgba(212, 162, 60, 0.16);
+      border: 1px solid rgba(243, 217, 139, 0.38);
+      color: #f8e7b0;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .brand-text p {
+      font-size: 0.74rem;
+      color: #d6cbb0;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @media (min-width: 768px) {
+      .brand-text p { font-size: 0.8rem; }
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    /* YÖNETİCİ MODU ÜST ŞERİDİ */
+    .admin-bar {
+      background: #1e293b;
+      color: #f8fafc;
+      border-bottom: 1px solid #334155;
+      font-size: 0.78rem;
+    }
+    .admin-bar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 7px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .admin-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: #fde68a;
+    }
+    .admin-exit-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .admin-exit-btn:hover { background: rgba(255, 255, 255, 0.22); }
+
+    /* =========================================================================
+       BUTONLAR
+       ========================================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      min-height: 38px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.11);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.2); }
+    .btn-label-desktop { display: none; }
+    @media (min-width: 560px) {
+      .btn-label-desktop { display: inline; }
+    }
+    .btn-primary { background: var(--accent); color: #ffffff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-navy { background: var(--navy); color: #ffffff; }
+    .btn-navy:hover { background: var(--navy-mid); }
+    .btn-emerald { background: #059669; color: #ffffff; }
+    .btn-emerald:hover { background: #047857; }
+    .btn-danger-outline {
+      background: #fff1f2;
+      color: #be123c;
+      border-color: #fecdd3;
+    }
+    .btn-danger-outline:hover { background: #ffe4e6; }
+    .btn-outline {
+      background: #ffffff;
+      color: var(--navy);
+      border-color: var(--border-strong);
+    }
+    .btn-outline:hover { background: var(--surface-alt); }
+
+    /* =========================================================================
+       YAPIŞKAN ARAMA, HBN SİMÜLATÖRÜ & KATEGORİ ÇUBUĞU (MOBİL KOMPAKT)
+       ========================================================================= */
+    .sticky-controls {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(244, 247, 251, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+    }
+    .controls-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    @media (min-width: 768px) {
+      .controls-inner { padding: 12px 20px; gap: 10px; }
+    }
+
+    /* KATEGORİ SEKMELERİ (YATAY KAYDIRILABİLİR) */
+    .category-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .category-tabs-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 1px 0 2px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .category-tabs-wrap::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      min-height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+      font-family: inherit;
+      flex-shrink: 0;
+    }
+    .cat-pill:hover {
+      background: var(--surface-alt);
+      color: var(--navy);
+    }
+    .cat-pill.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
+    }
+    .cat-count {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+    }
+    .cat-pill.active .cat-count {
+      background: rgba(255, 255, 255, 0.2);
+      color: #e0f2fe;
+    }
+
+    /* SINIF ALT DÖNEM SEÇİCİSİ (GÜZ / BAHAR) */
+    .sub-sem-row {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sub-sem-row.visible { display: flex; }
+    .sub-sem-filter {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: #e2e8f0;
+      padding: 3px;
+      border-radius: 9px;
+    }
+    .sem-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+    .sem-btn.active {
+      background: #ffffff;
+      color: var(--navy);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+    }
+
+    /* PROGRAM SEÇİCİ (%30 İNG / %100 İNG) */
+    .program-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .program-seg {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #e2e8f0;
+      padding: 3px;
+      border-radius: 10px;
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .program-seg::-webkit-scrollbar { display: none; }
+    .prog-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      min-height: 30px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .prog-btn:hover { color: var(--navy); }
+    .prog-btn.active {
+      background: #ffffff;
+      color: var(--navy);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+    }
+    .prog-btn.active[data-prog="tr"] { color: #3730a3; }
+    .prog-btn.active[data-prog="en"] { color: #0f766e; }
+    .prog-count {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.08);
+      color: var(--text-muted);
+    }
+    .prog-btn.active[data-prog="tr"] .prog-count { background: #e0e7ff; color: #3730a3; }
+    .prog-btn.active[data-prog="en"] .prog-count { background: #ccfbf1; color: #0f766e; }
+
+    /* PROGRAM BİLGİ & YEDEK YÖNLENDİRME KUTULARI */
+    .program-notice {
+      display: none;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      color: #115e59;
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 0.8rem;
+      line-height: 1.45;
+    }
+    .program-notice.visible { display: block; }
+    .program-fallback {
+      display: none;
+      background: #ffffff;
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius);
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .program-fallback.visible { display: block; }
+    .program-fallback h3 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .program-fallback p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 13px;
+      max-width: 540px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ANA ARAMA + HIZLI NOTUM + FİLTRE AÇ/KAPAT SATIRI */
+    .quick-search-row {
+      display: grid;
+      grid-template-columns: 1fr 98px auto;
+      gap: 6px;
+      align-items: end;
+    }
+    @media (min-width: 768px) {
+      .quick-search-row {
+        grid-template-columns: 2.2fr 1fr;
+        gap: 10px;
+      }
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+    .field-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .label-mobile-hide { display: none; }
+    @media (min-width: 768px) {
+      .label-mobile-hide { display: flex; }
+    }
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .input-icon {
+      position: absolute;
+      left: 10px;
+      color: var(--text-light);
+      pointer-events: none;
+    }
+    .text-input, .select-input {
+      width: 100%;
+      min-height: 40px;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text);
+      font-size: 16px; /* iOS otomatik zoom engelleme */
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    @media (min-width: 768px) {
+      .text-input, .select-input { font-size: 0.88rem; }
+    }
+    .text-input.with-icon { padding-left: 33px; padding-right: 30px; }
+    .text-input:focus, .select-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+    .sim-input {
+      background: var(--accent-soft);
+      border-color: #93c5fd;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--navy);
+      padding-right: 26px;
+      text-align: center;
+    }
+    @media (min-width: 768px) {
+      .sim-input { text-align: left; padding-left: 12px; }
+    }
+    .sim-input:focus {
+      background: #ffffff;
+      border-color: var(--accent);
+    }
+    .clear-btn {
+      position: absolute;
+      right: 5px;
+      background: none;
+      border: none;
+      color: var(--text-light);
+      cursor: pointer;
+      padding: 4px 5px;
+      display: none;
+      font-size: 1.05rem;
+      line-height: 1;
+    }
+    .clear-btn.visible { display: inline-flex; }
+    .clear-btn:hover { color: var(--navy); }
+
+    .filter-toggle-btn {
+      min-height: 40px;
+      padding: 0 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--navy);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-family: inherit;
+      position: relative;
+    }
+    .filter-toggle-btn.has-active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: #1d4ed8;
+    }
+    @media (min-width: 768px) {
+      .filter-toggle-btn { display: none; }
+    }
+    .filter-dot {
+      display: none;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .filter-toggle-btn.has-active .filter-dot { display: inline-block; }
+
+    /* FİLTRE ÇEKMECESİ (MOBİLDE AÇILIR, MASAÜSTÜNDE HEP AÇIK) */
+    .filters-drawer {
+      display: none;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding-top: 4px;
+    }
+    .filters-drawer.open { display: grid; }
+    @media (min-width: 520px) {
+      .filters-drawer.open { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 768px) {
+      .filters-drawer {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        padding-top: 0;
+      }
+      body.admin-mode .filters-drawer {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    /* YÖNETİCİ ARŞİV DOLULUK ÇUBUĞU */
+    .progress-bar-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .progress-left {
+      flex: 1;
+      min-width: 200px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .progress-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), #10b981);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .summary-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      padding-top: 4px;
+      border-top: 1px solid rgba(226, 232, 240, 0.8);
+    }
+    .summary-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: #ffffff;
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+    .pill-blue {
+      background: var(--accent-soft);
+      color: #1e40af;
+      border-color: #bfdbfe;
+    }
+    .reset-link {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.76rem;
+      cursor: pointer;
+      display: none;
+      font-family: inherit;
+    }
+    .reset-link.visible { display: inline; }
+    .reset-link:hover { text-decoration: underline; }
+
+    /* =========================================================================
+       CANLI KAYNAK BİLGİ ŞERİDİ (YALNIZCA YÖNETİCİ MODUNDA GÖRÜNÜR)
+       ========================================================================= */
+    .source-banner {
+      display: none;
+      background: #ecfdf5;
+      border-bottom: 1px solid #a7f3d0;
+      color: #065f46;
+      font-size: 0.8rem;
+    }
+    .source-banner.error {
+      background: #fff1f2;
+      border-bottom-color: #fecdd3;
+      color: #be123c;
+    }
+    body.admin-mode .source-banner.visible { display: block; }
+    .source-banner-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 7px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* =========================================================================
+       ANA İÇERİK & DERS GRUPLARI
+       ========================================================================= */
+    .main-container {
+      flex: 1;
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 14px 14px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    @media (min-width: 768px) {
+      .main-container { padding: 20px 20px 56px; gap: 22px; }
+    }
+
+    .course-group {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .group-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 0 2px;
+    }
+    .group-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .code-badge {
+      background: var(--navy);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 7px;
+      letter-spacing: 0.02em;
+    }
+    .code-badge-en {
+      background: #0f766e;
+      color: #ffffff;
+    }
+    .course-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+    @media (min-width: 768px) {
+      .course-title { font-size: 1.06rem; }
+    }
+    .class-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .akts-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 960px) {
+      .cards-grid.multi {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* =========================================================================
+       DERS KARTI
+       ========================================================================= */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-top {
+      padding: 12px 13px 11px;
+      background: #fafcff;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    @media (min-width: 768px) {
+      .card-top { padding: 14px 16px 12px; gap: 10px; }
+    }
+    .card-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .term-instructor {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+    .term-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: #e2e8f0;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .meta-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+    }
+    .eval-bagil { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .eval-changed { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+    .eval-manual { background: #f3e8ff; color: #6b21a8; border-color: #e9d5ff; }
+    .section-badge { background: #f8fafc; color: #475569; border-color: #cbd5e1; }
+    .prog-tr { background: #eef2ff; color: #3730a3; border-color: #c7d2fe; }
+    .prog-en { background: #ccfbf1; color: #0f766e; border-color: #99f6e4; }
+    .prog-uss { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+    .lvl-green { background: #d1fae5; color: #065f46; border-color: #a7f3d0; }
+    .lvl-blue { background: #dbeafe; color: #1e40af; border-color: #bfdbfe; }
+    .lvl-orange { background: #ffedd5; color: #9a3412; border-color: #fed7aa; }
+    .lvl-red { background: #ffe4e6; color: #9f1239; border-color: #fecdd3; }
+
+    .instructor-name {
+      font-size: 0.86rem;
+      color: var(--navy);
+      font-weight: 700;
+    }
+    .faculty-sub {
+      font-size: 0.72rem;
+      color: var(--text-light);
+    }
+
+    /* SİMÜLATÖR ROZETİ */
+    .sim-result-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 9px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 800;
+      border: 1px solid transparent;
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.08);
+    }
+
+    /* ÖZET İSTATİSTİK ŞERİDİ */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+    @media (min-width: 540px) {
+      .stats-row { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    }
+    .stat-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 9px;
+    }
+    .stat-label {
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-light);
+      font-weight: 700;
+    }
+    .stat-val {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 1px;
+    }
+    .stat-sub {
+      font-size: 0.69rem;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    /* KART SEKMELERİ */
+    .card-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 2px;
+    }
+    .tab-btn {
+      background: #e2e8f0;
+      color: #475569;
+      border: none;
+      padding: 6px 10px;
+      min-height: 32px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+    .tab-btn:hover { background: #cbd5e1; color: var(--navy); }
+    .tab-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+    }
+    .tab-count {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+    }
+    .tab-btn:not(.active) .tab-count {
+      background: rgba(15, 23, 42, 0.1);
+    }
+
+    /* TABLO & DAĞILIM ÇUBUKLARI */
+    .card-body {
+      padding: 6px 0 8px;
+      flex: 1;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .sub-info-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 13px 7px;
+      font-size: 0.73rem;
+      color: var(--text-light);
+      border-bottom: 1px dashed var(--border);
+      margin-bottom: 4px;
+    }
+    @media (min-width: 768px) {
+      .sub-info-bar { padding: 4px 16px 8px; }
+    }
+    .grade-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .grade-table th {
+      text-align: left;
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-light);
+      padding: 4px 8px 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .grade-table th:first-child { padding-left: 13px; }
+    .grade-table th:last-child { text-align: right; padding-right: 13px; }
+    @media (min-width: 768px) {
+      .grade-table th:first-child { padding-left: 16px; }
+      .grade-table th:last-child { padding-right: 16px; }
+    }
+    .grade-table tr {
+      border-bottom: 1px solid #f1f5f9;
+      transition: background 0.15s;
+    }
+    .grade-table tbody tr:last-child { border-bottom: none; }
+    .grade-table tbody tr:hover { background: #f8fafc; }
+    .grade-table tr.sim-match {
+      background: #eff6ff !important;
+      box-shadow: inset 4px 0 0 var(--accent);
+    }
+    .grade-table td {
+      padding: 6px 8px;
+      vertical-align: middle;
+    }
+    .col-letter { width: 52px; padding-left: 13px !important; }
+    .col-range { white-space: nowrap; font-family: var(--font-mono); font-size: 0.79rem; font-weight: 600; color: var(--navy); }
+    .col-tscore { white-space: nowrap; font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-light); }
+    .col-bar { width: 100%; min-width: 62px; }
+    .col-count { white-space: nowrap; text-align: right; padding-right: 13px !important; font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted); font-weight: 700; }
+    @media (min-width: 768px) {
+      .col-letter { padding-left: 16px !important; }
+      .col-count { padding-right: 16px !important; }
+      .col-range { font-size: 0.82rem; }
+      .col-bar { min-width: 85px; }
+    }
+
+    .letter-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      padding: 2px 0;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 800;
+      border: 1px solid transparent;
+    }
+    .bar-track {
+      width: 100%;
+      height: 9px;
+      background: #f1f5f9;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* HARF RENKLERİ */
+    .g-emerald { background: #d1fae5; color: #065f46; border-color: #a7f3d0; }
+    .bar-emerald { background: #10b981; }
+    .g-blue { background: #dbeafe; color: #1e40af; border-color: #bfdbfe; }
+    .bar-blue { background: #0ea5e9; }
+    .g-amber { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+    .bar-amber { background: #f59e0b; }
+    .g-orange { background: #ffedd5; color: #9a3412; border-color: #fed7aa; }
+    .bar-orange { background: #f97316; }
+    .g-rose { background: #ffe4e6; color: #9f1239; border-color: #fecdd3; }
+    .bar-rose { background: #e11d48; }
+    .g-slate { background: #e2e8f0; color: #334155; border-color: #cbd5e1; }
+    .bar-slate { background: #64748b; }
+
+    /* SINAV ORTALAMALARI LİSTESİ */
+    .exams-list {
+      padding: 6px 13px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    @media (min-width: 768px) {
+      .exams-list { padding: 6px 16px 8px; }
+    }
+    .exam-item {
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .exam-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .exam-name {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .exam-weight {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-weight: 700;
+    }
+    .exam-metrics {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-mono);
+    }
+    .exam-part { font-size: 0.72rem; color: var(--text-light); }
+    .exam-avg { font-weight: 800; color: var(--navy); font-size: 0.88rem; }
+    .exam-bar-track {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .exam-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--navy-mid), var(--accent));
+    }
+
+    /* EKSİK DERSLER & KATKI ÇAĞRISI */
+    .missing-teaser {
+      display: none;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .missing-teaser.visible { display: flex; }
+    .missing-section {
+      display: none;
+      flex-direction: column;
+      gap: 11px;
+      margin-top: 2px;
+    }
+    .missing-section.visible { display: flex; }
+    .missing-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--border-strong);
+    }
+    .missing-header h3 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .contrib-note {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.79rem;
+      line-height: 1.45;
+    }
+    .missing-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+    @media (min-width: 640px) {
+      .missing-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 980px) {
+      .missing-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .missing-card {
+      background: #ffffff;
+      border: 1px dashed var(--border-strong);
+      border-radius: 11px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .missing-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .missing-code {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--navy);
+      background: var(--surface-alt);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .missing-badge {
+      font-size: 0.67rem;
+      font-weight: 700;
+      color: #b45309;
+      background: #fef3c7;
+      border: 1px solid #fde68a;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .missing-cross-badge {
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: #0f766e;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .missing-name {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+    .missing-meta {
+      font-size: 0.72rem;
+      color: var(--text-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* BOŞ DURUM */
+    .empty-state {
+      display: none;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 18px;
+      text-align: center;
+    }
+    .empty-state.visible { display: block; }
+    .empty-state h3 { font-size: 0.98rem; margin-bottom: 6px; color: var(--navy); }
+    .empty-state p { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 14px; }
+
+    /* YUKARI ÇIK BUTONU */
+    .scroll-top-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 20px;
+      z-index: 40;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: all 0.2s ease;
+    }
+    .scroll-top-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    .scroll-top-btn:hover { background: var(--accent); }
+
+    /* =========================================================================
+       YÖNETİCİ MODALI
+       ========================================================================= */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(3px);
+      padding: 12px;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #ffffff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+    .modal-header {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-header h2 { font-size: 0.95rem; font-weight: 700; }
+    .modal-close {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.15rem;
+    }
+    .modal-close:hover { background: rgba(255, 255, 255, 0.26); }
+    .modal-tabs {
+      display: flex;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      padding: 0 16px;
+      gap: 14px;
+    }
+    .modal-tab {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 10px 4px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--text-light);
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .modal-tab.active {
+      color: var(--navy);
+      border-bottom-color: var(--accent);
+    }
+    .modal-body {
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .modal-pane { display: none; flex-direction: column; gap: 11px; }
+    .modal-pane.active { display: flex; }
+    .raw-textarea {
+      width: 100%;
+      min-height: 160px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      resize: vertical;
+      outline: none;
+    }
+    .raw-textarea:focus { border-color: var(--accent); }
+    .action-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .info-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      font-size: 0.81rem;
+      color: var(--text-muted);
+    }
+    .info-box ol { margin: 6px 0 0 18px; display: flex; flex-direction: column; gap: 4px; }
+    .code-snippet {
+      background: var(--navy);
+      color: #e2e8f0;
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .parse-result-box {
+      display: none;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: var(--radius-sm);
+      padding: 11px;
+      font-size: 0.81rem;
+      color: #065f46;
+    }
+    .parse-result-box.visible { display: block; }
+    .sheet-status-note {
+      display: none;
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .sheet-status-note.visible { display: block; }
+    .sheet-status-note.ok { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+    .sheet-status-note.warn { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+    .sheet-status-note.err { background: #fff1f2; border-color: #fecdd3; color: #be123c; }
+
+    /* =========================================================================
+       ALT BİLGİ & TOAST
+       ========================================================================= */
+    .site-footer {
+      margin-top: auto;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 16px 14px;
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--text-light);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: center;
+    }
+    .footer-admin-link {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 0.7rem;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .footer-admin-link:hover { color: var(--navy); }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      z-index: 80;
+      background: var(--navy);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      transform: translate(-50%, 90px);
+      opacity: 0;
+      transition: all 0.25s ease;
+      pointer-events: none;
+      max-width: calc(100vw - 28px);
+      text-align: center;
+    }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+    .toast.error { background: #be123c; }
+  </style>
+</head>
+<body>
+
+  <!-- ÜST BAR -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <!-- Yayınlarken orijinal logoyu aynı klasöre "logo.jpg" adıyla koyman yeterli; yoksa SVG yedek logo görünür -->
+        <div class="brand-logo-wrap">
+          <img src="logo.jpg" alt="YTÜ Yardımlaşma MMM Logosu" class="brand-logo-img"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+          <svg class="brand-logo-svg" viewBox="0 0 200 200" role="img" aria-label="YTÜ Yardımlaşma MMM Logosu" xmlns="http://www.w3.org/2000/svg" style="display:none;">
+            <defs>
+              <radialGradient id="ytuBg" cx="50%" cy="45%" r="55%">
+                <stop offset="0%" stop-color="#221d14" />
+                <stop offset="68%" stop-color="#0d0d0e" />
+                <stop offset="100%" stop-color="#040405" />
+              </radialGradient>
+              <linearGradient id="ytuGold" x1="15%" y1="10%" x2="85%" y2="90%">
+                <stop offset="0%" stop-color="#f6df98" />
+                <stop offset="38%" stop-color="#d4a23c" />
+                <stop offset="70%" stop-color="#9e7120" />
+                <stop offset="100%" stop-color="#e8c468" />
+              </linearGradient>
+              <path id="ytuTopArc" d="M 20,100 A 80,80 0 0,1 180,100" />
+            </defs>
+            <!-- Siyah madalyon ve altın çerçeve halkaları -->
+            <circle cx="100" cy="100" r="99" fill="url(#ytuBg)" />
+            <circle cx="100" cy="100" r="95" fill="none" stroke="url(#ytuGold)" stroke-width="3" />
+            <circle cx="100" cy="100" r="71" fill="none" stroke="url(#ytuGold)" stroke-width="2" />
+            <!-- Üst yay başlık -->
+            <text fill="url(#ytuGold)" font-family="Georgia, 'Times New Roman', serif" font-size="13.8" font-weight="700" letter-spacing="1.15" text-anchor="middle">
+              <textPath href="#ytuTopArc" startOffset="50%">YTÜ YARDIMLAŞMA MMM</textPath>
+            </text>
+            <!-- 10 köşeli iç içe geçmiş yıldız -->
+            <g fill="none" stroke-linejoin="miter" stroke-miterlimit="10">
+              <polygon points="100,32 140,155 35.3,79 164.7,79 60,155" stroke="url(#ytuGold)" stroke-width="5.8" />
+              <polygon points="100,32 140,155 35.3,79 164.7,79 60,155" stroke="#0d0d0e" stroke-width="2.4" />
+              <polygon points="140,45 100,168 60,45 164.7,121 35.3,121" stroke="url(#ytuGold)" stroke-width="5.8" />
+              <polygon points="140,45 100,168 60,45 164.7,121 35.3,121" stroke="#0d0d0e" stroke-width="2.4" />
+            </g>
+            <!-- Defne dalları ve alt yardımlaşma simgesi -->
+            <g fill="none" stroke="url(#ytuGold)" stroke-width="1.8" stroke-linecap="round">
+              <path d="M 19,112 C 23,144 42,169 72,180" />
+              <path d="M 181,112 C 177,144 158,169 128,180" />
+            </g>
+            <g fill="url(#ytuGold)">
+              <ellipse cx="22" cy="126" rx="2.4" ry="5.5" transform="rotate(-38 22 126)" />
+              <ellipse cx="30" cy="142" rx="2.4" ry="5.5" transform="rotate(-48 30 142)" />
+              <ellipse cx="42" cy="157" rx="2.4" ry="5.5" transform="rotate(-58 42 157)" />
+              <ellipse cx="56" cy="169" rx="2.4" ry="5.5" transform="rotate(-68 56 169)" />
+              <ellipse cx="178" cy="126" rx="2.4" ry="5.5" transform="rotate(38 178 126)" />
+              <ellipse cx="170" cy="142" rx="2.4" ry="5.5" transform="rotate(48 170 142)" />
+              <ellipse cx="158" cy="157" rx="2.4" ry="5.5" transform="rotate(58 158 157)" />
+              <ellipse cx="144" cy="169" rx="2.4" ry="5.5" transform="rotate(68 144 169)" />
+              <path d="M 88,181 L 95,177 L 100,180 L 105,177 L 112,181 L 107,186 C 103,189 97,189 93,186 Z" />
+            </g>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>
+            YTÜ Yardımlaşma MMM
+            <span id="headerCounter" class="header-counter">30 ders &bull; 32 kayıt</span>
+          </h1>
+          <p>Harf Notu Arşivi &bull; Geçmiş Dönem Çan &amp; Dağılımları</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a class="btn btn-ghost" href="https://drive.google.com/drive/folders/1p3mn3buGmHLVNRBbbnYO90oYqx4p0aDf" target="_blank" rel="noopener noreferrer" title="Drive Arşivini Aç">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
+          </svg>
+          <span class="btn-label-desktop">Drive Arşivi</span>
+        </a>
+        <button id="openAdminBtn" class="btn btn-primary admin-only" type="button">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+          <span class="btn-label-desktop">Veri Ekle / OBS</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- YÖNETİCİ MODU BİLGİ ŞERİDİ -->
+  <div class="admin-bar admin-only-block">
+    <div class="admin-bar-inner">
+      <span class="admin-pill">Yönetici Modu Aktif — Eksik takibi, OBS ayrıştırıcı ve WhatsApp listesi açık</span>
+      <button id="exitAdminBtn" class="admin-exit-btn" type="button">Öğrenci Görünümüne Dön</button>
+    </div>
+  </div>
+
+  <!-- CANLI VERİ BİLGİ ŞERİDİ -->
+  <div id="sourceBanner" class="source-banner">
+    <div class="source-banner-inner">
+      <span id="sourceBannerText"></span>
+      <button onclick="document.getElementById('sourceBanner').classList.remove('visible')" style="background:none;border:none;color:inherit;font-weight:700;cursor:pointer;">Kapat</button>
+    </div>
+  </div>
+
+  <!-- YAPIŞKAN ARAMA, HBN SİMÜLATÖRÜ VE KATEGORİ ÇUBUĞU -->
+  <section class="sticky-controls">
+    <div class="controls-inner">
+      <!-- BOLOGNA KATEGORİ SEKMELERİ -->
+      <div class="category-row">
+        <div id="categoryTabs" class="category-tabs-wrap" role="tablist" aria-label="Müfredat Kategorileri"></div>
+      </div>
+
+      <!-- PROGRAM FİLTRESİ (%30 İNG / %100 İNG) -->
+      <div class="program-row">
+        <div id="programTabs" class="program-seg" role="tablist" aria-label="Program Filtresi">
+          <button type="button" class="prog-btn active" data-prog="all">
+            <span>Tümü</span>
+            <span id="progCountAll" class="prog-count">0</span>
+          </button>
+          <button type="button" class="prog-btn" data-prog="tr">
+            <span>%30 İNG · MEM</span>
+            <span id="progCountTr" class="prog-count">0</span>
+          </button>
+          <button type="button" class="prog-btn" data-prog="en">
+            <span>%100 İNG · MSE</span>
+            <span id="progCountEn" class="prog-count">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 1-4. SINIF GÜZ / BAHAR ALT FİLTRESİ -->
+      <div id="subSemRow" class="sub-sem-row">
+        <div id="semSubFilter" class="sub-sem-filter" aria-label="Yarıyıl Alt Filtresi">
+          <button type="button" class="sem-btn active" data-sem="">Tümü</button>
+          <button type="button" class="sem-btn" data-sem="Güz">Güz</button>
+          <button type="button" class="sem-btn" data-sem="Bahar">Bahar</button>
+        </div>
+        <span id="subSemHint" style="font-size:0.72rem;color:var(--text-light);font-weight:600;">Zorunlu dersler</span>
+      </div>
+
+      <!-- YÖNETİCİ ARŞİV DOLULUK ÇUBUĞU -->
+      <div id="progressCard" class="progress-bar-card admin-only-flex">
+        <div class="progress-left">
+          <div class="progress-header">
+            <span id="progressText">Genel Doluluk: 0 / 0 ders</span>
+            <span id="progressPct" style="font-family:var(--font-mono);color:var(--accent);">%0</span>
+          </div>
+          <div class="progress-track">
+            <div id="progressFill" class="progress-fill" style="width:0%"></div>
+          </div>
+        </div>
+        <button id="copyWpMissingBtn" class="btn btn-emerald" type="button" style="padding:6px 11px;min-height:34px;font-size:0.76rem;">
+          Eksikleri Kopyala (WP)
+        </button>
+      </div>
+
+      <!-- HIZLI ARAMA + NOTUM KAÇ GELİRDİ + MOBİL FİLTRE BUTONU -->
+      <div class="quick-search-row">
+        <div class="field-group">
+          <label class="field-label label-mobile-hide" for="searchInput">Ders Kodu, Ders Adı veya Öğretim Elemanı Ara</label>
+          <div class="input-wrap">
+            <svg class="input-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+            <input id="searchInput" class="text-input with-icon" type="search" autocomplete="off"
+                   placeholder="Ders, kod veya hoca ara..." />
+            <button id="clearSearchBtn" class="clear-btn" type="button" title="Temizle">&times;</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label label-mobile-hide" for="simInput">
+            <span>Notum Kaç Gelirdi? (HBN 0–100)</span>
+            <span id="simActiveTag" class="pill pill-blue" style="display:none;padding:1px 7px;font-size:0.65rem;">Aktif</span>
+          </label>
+          <div class="input-wrap">
+            <input id="simInput" class="text-input sim-input" type="number" inputmode="decimal" min="0" max="100" step="0.01"
+                   placeholder="HBN" aria-label="Notum Kaç Gelirdi? Ham Başarı Notu" />
+            <button id="clearSimBtn" class="clear-btn" type="button" title="Temizle">&times;</button>
+          </div>
+        </div>
+
+        <button id="toggleFiltersBtn" class="filter-toggle-btn" type="button" aria-expanded="false" aria-controls="filtersDrawer">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 4.5h18M6.75 12h10.5M10.5 19.5h3" />
+          </svg>
+          <span class="filter-dot"></span>
+        </button>
+      </div>
+
+      <!-- FİLTRE ÇEKMECESİ (MOBİLDE AÇILIR/KAPANIR) -->
+      <div id="filtersDrawer" class="filters-drawer">
+        <div class="field-group admin-only-flex" style="flex-direction:column;">
+          <label class="field-label" for="viewModeSelect">Görünüm Modu</label>
+          <select id="viewModeSelect" class="select-input">
+            <option value="available">Verisi Olanlar</option>
+            <option value="all">Tümü (Eksikler Dâhil)</option>
+            <option value="missing">Sadece Eksikler</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="termFilter">Dönem</label>
+          <select id="termFilter" class="select-input">
+            <option value="">Tüm Dönemler</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="instructorFilter">Öğretim Elemanı</label>
+          <select id="instructorFilter" class="select-input">
+            <option value="">Tüm Hocalar</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="sortSelect">Sıralama</label>
+          <select id="sortSelect" class="select-input">
+            <option value="code">Ders Kodu (A–Z)</option>
+            <option value="avgDesc">Sınıf Ortalaması (Yüksek→Düşük)</option>
+            <option value="avgAsc">Sınıf Ortalaması (Düşük→Yüksek)</option>
+            <option value="aaAsc">AA Alt Sınırı (Düşük→Yüksek)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- ÖZET ŞERİDİ -->
+      <div class="summary-strip">
+        <div class="summary-badges">
+          <span id="countSummary" class="pill">0 ders</span>
+          <span id="activeTermBadge" class="pill pill-blue" style="display:none;"></span>
+          <span id="activeSimPill" class="pill pill-blue" style="display:none;"></span>
+        </div>
+        <button id="resetFiltersBtn" class="reset-link" type="button">Filtreleri Sıfırla</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANA İÇERİK -->
+  <main class="main-container">
+    <!-- %100 İNGİLİZCE GRUP KATKI BİLGİLENDİRMESİ -->
+    <div id="programNotice" class="program-notice"></div>
+
+    <div id="coursesList" style="display:flex;flex-direction:column;gap:18px;"></div>
+
+    <!-- DİĞER PROGRAMDA VERİ VARSA AKILLI YÖNLENDİRME -->
+    <div id="programFallback" class="program-fallback">
+      <h3 id="programFallbackTitle"></h3>
+      <p id="programFallbackDesc"></p>
+      <button id="fallbackShowAllBtn" class="btn btn-navy" type="button">Tüm Programları Göster</button>
+    </div>
+
+    <!-- ÖĞRENCİ GÖRÜNÜMÜ İÇİN KOMPAKT EKSİK DERS ÖZETİ -->
+    <div id="missingTeaser" class="missing-teaser">
+      <span id="missingTeaserText"></span>
+      <button id="toggleMissingStudentBtn" class="btn btn-outline" type="button" style="min-height:32px;padding:4px 11px;font-size:0.76rem;">
+        Eksik Dersleri Göster
+      </button>
+    </div>
+
+    <!-- HENÜZ VERİSİ EKLENMEMİŞ DERSLER -->
+    <section id="missingCoursesSection" class="missing-section">
+      <div class="missing-header">
+        <h3 id="missingSectionTitle">Henüz Arşive Eklenmemiş Dersler</h3>
+        <span id="missingSectionCount" class="pill">0 ders</span>
+      </div>
+      <div class="contrib-note">
+        Bu derslerin geçmiş dönem OBS sınav istatistiği elindeyse <strong>YTÜ Yardımlaşma MMM</strong> grubunda paylaşarak arşive katkı sağlayabilirsin.
+      </div>
+      <div id="missingGrid" class="missing-grid"></div>
+    </section>
+
+    <div id="emptyState" class="empty-state">
+      <h3>Eşleşen ders bulunamadı</h3>
+      <p>Farklı bir ders kodu, isim veya hoca aramayı deneyebilir ya da filtreleri sıfırlayabilirsin.</p>
+      <button id="emptyResetBtn" class="btn btn-navy" type="button">Tüm Dersleri Göster</button>
+    </div>
+  </main>
+
+  <!-- YUKARI ÇIK -->
+  <button id="scrollTopBtn" class="scroll-top-btn" type="button" title="Yukarı çık" aria-label="Yukarı çık">
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+    </svg>
+  </button>
+
+  <!-- ALT BİLGİ -->
+  <footer class="site-footer">
+    <div><strong>YTÜ Yardımlaşma MMM</strong> &bull; Harf Notu Arşivi &bull; Tüm kayıtlar anonim OBS sınav istatistikleridir.</div>
+    <button id="toggleAdminFooterBtn" class="footer-admin-link" type="button">Yönetici Modu</button>
+  </footer>
+
+  <!-- YÖNETİCİ MODALI -->
+  <div id="adminModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>Veri Ekle / OBS Ayrıştır &amp; Dışa Aktar</h2>
+        <button id="closeAdminBtn" class="modal-close" type="button" title="Kapat">&times;</button>
+      </div>
+      <div class="modal-tabs">
+        <button id="mTabParser" class="modal-tab active" type="button">1. OBS Ham Metin Ayrıştır</button>
+        <button id="mTabSheet" class="modal-tab" type="button">2. Google E-Tablo Bağlantısı</button>
+      </div>
+      <div class="modal-body">
+        <!-- SEKME 1: OBS AYRIŞTIRICI -->
+        <div id="paneParser" class="modal-pane active">
+          <div id="sheetStatusNote" class="sheet-status-note"></div>
+          <div class="info-box">
+            OBS konsol toplayıcısından aldığın <code>=== KOD | Dönem: ... ===</code> bloklarını aşağıya yapıştır.
+            Standart (2 sütunlu), T-Skoru + HBN (4 sütunlu) ve Manuel/Mutlak formatlarının tamamı desteklenir.
+            Eklenen kayıtlar tarayıcında (<code>localStorage</code>) saklanır.
+          </div>
+          <textarea id="obsInput" class="raw-textarea" placeholder="=== MEM3421 | Dönem: 2025-2026 Güz ===&#10;Sınav İstatistikleri Yazdır..."></textarea>
+          <div class="action-row">
+            <button id="parseAddBtn" class="btn btn-primary" type="button">Ayrıştır ve Ekle</button>
+            <button id="copyJsonBtn" class="btn btn-outline" type="button">JSON Kopyala</button>
+            <button id="copyTsvBtn" class="btn btn-emerald" type="button">TSV Kopyala (E-Tablo)</button>
+            <button id="resetLocalBtn" class="btn btn-danger-outline" type="button">Eklenenleri Sıfırla</button>
+          </div>
+          <div id="parseResultBox" class="parse-result-box"></div>
+        </div>
+
+        <!-- SEKME 2: GOOGLE E-TABLO -->
+        <div id="paneSheet" class="modal-pane">
+          <div class="info-box">
+            <strong>Canlı Google E-Tablo Bağlantısı:</strong>
+            <ol>
+              <li><strong>TSV Kopyala (E-Tablo)</strong> butonuyla tüm veriyi kopyalayıp yeni bir Google E-Tablo'ya yapıştır.</li>
+              <li><strong>Dosya → Paylaş → Web'de yayınla</strong> adımından <strong>CSV (.csv)</strong> olarak yayınla.</li>
+              <li>Bağlantıyı aşağıda test et ve kalıcı olması için bu HTML dosyasındaki <code>CONFIG.GOOGLE_SHEET_CSV_URL</code> alanına yaz.</li>
+            </ol>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="csvUrlInput">Yayınlanmış Google E-Tablo CSV Linki</label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input id="csvUrlInput" class="text-input" style="flex:1;min-width:220px;" type="url" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv" />
+              <button id="testCsvBtn" class="btn btn-navy" type="button">Bağlantıyı Test Et</button>
+            </div>
+          </div>
+          <div class="field-group">
+            <span class="field-label">CSV / TSV Sütun Başlıkları</span>
+            <div class="code-snippet">dersKodu | altKod | program | dersAdi | fakulte | kategori | donem | hoca | subeNotu | degerlendirme | degistirildi | sonucTarihi | ortalama | stdSapma | katilan | ortKatilan | duzey | hasTScore | butTarihi | butKatilan | final_json | but_json | sinavlar_json</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BİLDİRİM (TOAST) -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /* =========================================================================
+       YÖNETİCİ YAPILANDIRMASI
+       ========================================================================= */
+    const CONFIG = {
+      GOOGLE_SHEET_CSV_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRXnNPKFk41BSxh7aXvByUyu-7KR_Aw0V0JRtDvrRI30XmfUJILwSh55i5qiNRGlSerMThWVjFUIVT7/pub?output=csv"
+    };
+
+    const LOCAL_STORAGE_KEY = "ytu_mmm_custom_records_v1";
+    const GRADE_ORDER = ["AA", "BA", "BB", "CB", "CC", "DC", "DD", "FD", "FF", "F0"];
+
+    /* =========================================================================
+       BOLOGNA MÜFREDAT KATALOĞU (102 BÖLÜM DERSİ)
+       ========================================================================= */
+    const CATEGORIES = [
+      { id: "all", label: "Tümü" },
+      { id: "1", label: "1. Sınıf" },
+      { id: "2", label: "2. Sınıf" },
+      { id: "3", label: "3. Sınıf" },
+      { id: "4", label: "4. Sınıf" },
+      { id: "mes1", label: "MES 1" },
+      { id: "mes2", label: "MES 2" },
+      { id: "mes3", label: "MES 3" },
+      { id: "mes4", label: "MES 4" },
+      { id: "uss", label: "ÜSS / Diğer" }
+    ];
+
+    const CURRICULUM = {
+      // 1. SINIF - GÜZ (8)
+      ATA1031: { ad: "Atatürk İlkeleri ve İnkılap Tarihi 1", cat: "1", yariyil: "Güz", akts: 2 },
+      FIZ1001: { ad: "Fizik 1", cat: "1", yariyil: "Güz", akts: 6 },
+      MAT1071: { ad: "Matematik 1", cat: "1", yariyil: "Güz", akts: 6 },
+      MEM1001: { ad: "Mühendislik Uygulamalarının Toplum ve Çevreye Etkileri/Kariyer Danışmanlığı", cat: "1", yariyil: "Güz", akts: 2 },
+      MEM1911: { ad: "İstatistik", cat: "1", yariyil: "Güz", akts: 6 },
+      MEM1321: { ad: "Akademik Araştırma Teknikleri", cat: "1", yariyil: "Güz", akts: 2 },
+      MDB1031: { ad: "İleri İngilizce 1", cat: "1", yariyil: "Güz", akts: 3 },
+      TDB1031: { ad: "Türkçe 1", cat: "1", yariyil: "Güz", akts: 2 },
+      // 1. SINIF - BAHAR (7)
+      ATA1032: { ad: "Atatürk İlkeleri ve İnkılâp Tarihi 2", cat: "1", yariyil: "Bahar", akts: 2 },
+      FIZ1002: { ad: "Fizik 2", cat: "1", yariyil: "Bahar", akts: 6 },
+      KIM1170: { ad: "Genel Kimya", cat: "1", yariyil: "Bahar", akts: 6 },
+      MAT1072: { ad: "Matematik 2", cat: "1", yariyil: "Bahar", akts: 6 },
+      MEM1902: { ad: "Fizikokimya", cat: "1", yariyil: "Bahar", akts: 6 },
+      TDB1032: { ad: "Türkçe 2", cat: "1", yariyil: "Bahar", akts: 2 },
+      MDB1032: { ad: "İleri İngilizce 2", cat: "1", yariyil: "Bahar", akts: 3 },
+
+      // 2. SINIF - GÜZ (7)
+      MAT2411: { ad: "Diferansiyel Denklemler", cat: "2", yariyil: "Güz", akts: 6 },
+      MEM2091: { ad: "Kütle ve Enerji Denklikleri", cat: "2", yariyil: "Güz", akts: 2 },
+      MEM2941: { ad: "İş Sağlığı ve Güvenliği 1", cat: "2", yariyil: "Güz", akts: 2 },
+      MEM2711: { ad: "Malzeme Bilimi", cat: "2", yariyil: "Güz", akts: 5 },
+      MEM2911: { ad: "Malzeme Statiği ve Mukavemeti", cat: "2", yariyil: "Güz", akts: 2 },
+      MEM2921: { ad: "Malzeme Termodinamiği", cat: "2", yariyil: "Güz", akts: 5 },
+      MEM2101: { ad: "Uygulamalı Mühendislik Matematiği", cat: "2", yariyil: "Güz", akts: 8 },
+      // 2. SINIF - BAHAR (7)
+      MAT1320: { ad: "Lineer Cebir", cat: "2", yariyil: "Bahar", akts: 4 },
+      MEM2762: { ad: "Faz Diyagramları", cat: "2", yariyil: "Bahar", akts: 4 },
+      MEM2902: { ad: "Çözelti Termodinamiği", cat: "2", yariyil: "Bahar", akts: 5 },
+      MEM2112: { ad: "Mühendislik Malzemeleri", cat: "2", yariyil: "Bahar", akts: 3 },
+      MEM2222: { ad: "Malzemelerin Mikroyapısal Analizi", cat: "2", yariyil: "Bahar", akts: 2 },
+      MEM2182: { ad: "Fiziksel Metalürji", cat: "2", yariyil: "Bahar", akts: 4 },
+      MEM2962: { ad: "Üretim Metalürjisi Prensipleri", cat: "2", yariyil: "Bahar", akts: 5 },
+
+      // 3. SINIF - GÜZ (4 harf notlu; Staj 1 hariç)
+      KMM3501: { ad: "Girişimcilik ve Proje Yönetimi", cat: "3", yariyil: "Güz", akts: 4 },
+      MEM3911: { ad: "Katılaşma Prensipleri", cat: "3", yariyil: "Güz", akts: 2 },
+      MEM3381: { ad: "Taşınım Olayları", cat: "3", yariyil: "Güz", akts: 2 },
+      MEM3941: { ad: "Demir-Çelik Metalurjisi", cat: "3", yariyil: "Güz", akts: 2 },
+      // 3. SINIF - BAHAR (8 harf notlu; Staj 2 hariç)
+      MEM3862: { ad: "Tasarım Esasları", cat: "3", yariyil: "Bahar", akts: 2 },
+      MEM3222: { ad: "İmalat Teknolojilerinin Temelleri", cat: "3", yariyil: "Bahar", akts: 2 },
+      MEM3232: { ad: "Seramik Malzemeler", cat: "3", yariyil: "Bahar", akts: 2 },
+      MEM3902: { ad: "Polimer Kimyası ve Polimerik Malzemeler", cat: "3", yariyil: "Bahar", akts: 3 },
+      MEM3932: { ad: "Döküm Teknolojisi", cat: "3", yariyil: "Bahar", akts: 2 },
+      MEM3942: { ad: "Isıl İşlemler", cat: "3", yariyil: "Bahar", akts: 2 },
+      MEM3122: { ad: "Malzeme Karakterizasyon Laboratuvarı", cat: "3", yariyil: "Bahar", akts: 3 },
+      MEM3432: { ad: "Malzeme Karakterizasyon Teknikleri", cat: "3", yariyil: "Bahar", akts: 2 },
+
+      // 4. SINIF - GÜZ (3)
+      MEM4621: { ad: "Metalurji Kinetiği", cat: "4", yariyil: "Güz", akts: 2 },
+      MEM4631: { ad: "Korozyon ve Korunma", cat: "4", yariyil: "Güz", akts: 2 },
+      MEM4121: { ad: "Malzeme Üretim Laboratuvarı", cat: "4", yariyil: "Güz", akts: 3 },
+      // 4. SINIF - BAHAR (4)
+      MEM4492: { ad: "Kompozit Malzemeler", cat: "4", yariyil: "Bahar", akts: 2 },
+      MEM4302: { ad: "Kalite Yönetimi", cat: "4", yariyil: "Bahar", akts: 2 },
+      MEM4312: { ad: "İş Sağlığı ve Güvenliği 2", cat: "4", yariyil: "Bahar", akts: 2 },
+      MEM9000: { ad: "Bitirme Çalışması", cat: "4", yariyil: "Bahar", akts: 12 },
+
+      // MES 1 (37)
+      MAK3671: { ad: "Tribolojinin Prensipleri ve Uygulamaları", cat: "mes1", yariyil: "Seçmeli", akts: 3 },
+      MAK3431: { ad: "Basınçlı Döküm", cat: "mes1", yariyil: "Seçmeli", akts: 3 },
+      MEM3591: { ad: "Tıbbi Cihaz Yasal Düzenlemeleri ve Süreçler", cat: "mes1", yariyil: "Seçmeli", akts: 4 },
+      END3960: { ad: "E-İşletme Yönetimi", cat: "mes1", yariyil: "Seçmeli", akts: 4 },
+      MEM4981: { ad: "İşletmede Mesleki Eğitim 1", cat: "mes1", yariyil: "Seçmeli", akts: 4 },
+      MEM4991: { ad: "İşletmede Mesleki Eğitim 2", cat: "mes1", yariyil: "Seçmeli", akts: 4 },
+      MEM4972: { ad: "İşletmede Mesleki Eğitim 3", cat: "mes1", yariyil: "Seçmeli", akts: 4 },
+      MEM4982: { ad: "İşletmede Mesleki Eğitim 4", cat: "mes1", yariyil: "Seçmeli", akts: 4 },
+      MEM4992: { ad: "İşletmede Mesleki Eğitim 5", cat: "mes1", yariyil: "Seçmeli", akts: 4 },
+      MEM3501: { ad: "Kaynak Teknolojisi", cat: "mes1", yariyil: "Seçmeli", akts: 4 },
+      MEM3511: { ad: "Hammadde ve Cevher Hazırlama", cat: "mes1", yariyil: "Seçmeli", akts: 4 },
+      MEM3521: { ad: "Seramiklerin Üretim Yöntemleri", cat: "mes1", yariyil: "Seçmeli", akts: 4 },
+      MEM3531: { ad: "Makine Elemanları", cat: "mes1", yariyil: "Seçmeli", akts: 4 },
+      MEM3561: { ad: "Talaşlı İmalat Teknolojisi", cat: "mes1", yariyil: "Seçmeli", akts: 4 },
+      MEM3571: { ad: "Elektrometalurji", cat: "mes1", yariyil: "Seçmeli", akts: 4 },
+      MEM3581: { ad: "İleri Seramikler", cat: "mes1", yariyil: "Seçmeli", akts: 4 },
+      MEM3602: { ad: "Refrakterler", cat: "mes1", yariyil: "Seçmeli", akts: 4 },
+      MEM3622: { ad: "Plastik Şekillendirme Teknolojisi", cat: "mes1", yariyil: "Seçmeli", akts: 4 },
+      MEM3632: { ad: "Pirometalurji", cat: "mes1", yariyil: "Seçmeli", akts: 4 },
+      MEM3642: { ad: "Endüstriyel Fırınlar", cat: "mes1", yariyil: "Seçmeli", akts: 4 },
+      MEM3662: { ad: "Metalurjik Ön İşlemler", cat: "mes1", yariyil: "Seçmeli", akts: 4 },
+      MEM4422: { ad: "Mühendislikte Ekonomi", cat: "mes1", yariyil: "Seçmeli", akts: 4 },
+      MEM4442: { ad: "Elektriksel ve Manyetik Özellikler", cat: "mes1", yariyil: "Seçmeli", akts: 4 },
+      MEM4452: { ad: "Tesis Organizasyonu ve Yönetimi", cat: "mes1", yariyil: "Seçmeli", akts: 4 },
+      MEM4462: { ad: "Hasar Analizi", cat: "mes1", yariyil: "Seçmeli", akts: 4 },
+      MEM4472: { ad: "Yüzey Teknolojileri", cat: "mes1", yariyil: "Seçmeli", akts: 4 },
+      MEM4482: { ad: "Standardizasyon ve Uygunluk", cat: "mes1", yariyil: "Seçmeli", akts: 4 },
+      MEM4861: { ad: "Savunma Sanayi Malzemeleri", cat: "mes1", yariyil: "Seçmeli", akts: 4 },
+      MEM4881: { ad: "Polimerlerin Şekillendirilmesi", cat: "mes1", yariyil: "Seçmeli", akts: 4 },
+      MEM4891: { ad: "Otomotiv Malzemeleri", cat: "mes1", yariyil: "Seçmeli", akts: 4 },
+      MEM4901: { ad: "İleri Metal Rafinasyonu", cat: "mes1", yariyil: "Seçmeli", akts: 4 },
+      MEM4911: { ad: "Fonksiyonel Malzemeler", cat: "mes1", yariyil: "Seçmeli", akts: 4 },
+      MEM4931: { ad: "Ferroalaşım Üretim Yöntemleri", cat: "mes1", yariyil: "Seçmeli", akts: 4 },
+      MEM4941: { ad: "Modern Çelikler", cat: "mes1", yariyil: "Seçmeli", akts: 4 },
+      MEM4951: { ad: "Uzay ve Havacılık Malzemeleri", cat: "mes1", yariyil: "Seçmeli", akts: 4 },
+      MEM4961: { ad: "Nadir ve Kıymetli Metaller Metalurjisi", cat: "mes1", yariyil: "Seçmeli", akts: 4 },
+      MEM3271: { ad: "Ölçme ve Kalibrasyon", cat: "mes1", yariyil: "Seçmeli", akts: 4 },
+
+      // MES 2 (4)
+      MEM4831: { ad: "Metalurjik Üretimde Tasarım Uygulamaları", cat: "mes2", yariyil: "Seçmeli", akts: 5 },
+      MEM4841: { ad: "Malzeme Teknolojilerinde Tasarım Uygulamaları", cat: "mes2", yariyil: "Seçmeli", akts: 5 },
+      MEM4851: { ad: "Seramik Teknolojilerinde Tasarım Uygulamaları", cat: "mes2", yariyil: "Seçmeli", akts: 5 },
+      MEM4591: { ad: "Malzeme Teknolojilerinde Disiplinlerarası Tasarım Uygulamaları", cat: "mes2", yariyil: "Seçmeli", akts: 5 },
+
+      // MES 3 (10)
+      MEM4502: { ad: "Eklemeli İmalat Teknolojileri", cat: "mes3", yariyil: "Seçmeli", akts: 5 },
+      MEM3401: { ad: "Hidrometalurji", cat: "mes3", yariyil: "Seçmeli", akts: 5 },
+      MEM3411: { ad: "Cam Teknolojisi", cat: "mes3", yariyil: "Seçmeli", akts: 5 },
+      MEM4512: { ad: "Toz Metalurjisi", cat: "mes3", yariyil: "Seçmeli", akts: 5 },
+      MEM4522: { ad: "Tahribatsız Muayeneler", cat: "mes3", yariyil: "Seçmeli", akts: 5 },
+      MEM4532: { ad: "Isıl-Optik-Fotonik Özellikler", cat: "mes3", yariyil: "Seçmeli", akts: 5 },
+      MEM4061: { ad: "Metalurjik Atıklar ve Geri Dönüşüm", cat: "mes3", yariyil: "Seçmeli", akts: 5 },
+      MEM4071: { ad: "Biyomedikal Malzemeler", cat: "mes3", yariyil: "Seçmeli", akts: 5 },
+      MEM3421: { ad: "Demirdışı Metaller Metalurjisi", cat: "mes3", yariyil: "Seçmeli", akts: 5 },
+      MEM4081: { ad: "Nano Malzemeler", cat: "mes3", yariyil: "Seçmeli", akts: 5 },
+
+      // MES 4 (3)
+      MEM2932: { ad: "Malzemelerin Fiziksel Özellikleri", cat: "mes4", yariyil: "Seçmeli", akts: 2 },
+      MEM2912: { ad: "Bilgisayarlı Modelleme ve Tasarım", cat: "mes4", yariyil: "Seçmeli", akts: 2 },
+      MEM3901: { ad: "Malzemelerin Mekanik Özellikleri", cat: "mes4", yariyil: "Seçmeli", akts: 2 }
+    };
+
+    /* =========================================================================
+       GÖMÜLÜ 32 GERÇEK DERS VERİSİ (14 BAHAR + 18 GÜZ | 30 BENZERSİZ DERS)
+       ========================================================================= */
+    const DEFAULT_DATA = [
+      // ==================== 2025-2026 BAHAR (14 KAYIT) ====================
+      {
+        dersKodu: "FIZ1002",
+        dersAdi: "Fizik 2",
+        fakulte: "Fen-Edebiyat - Fizik",
+        kategori: "1",
+        donem: "2025-2026 Bahar",
+        hoca: "Doç. Dr. Cenk Denkdaş",
+        degerlendirme: "Bağıl",
+        degistirildi: true,
+        sonucTarihi: "24.06.2026",
+        ortalama: 69.78,
+        stdSapma: 15.9,
+        katilan: 83,
+        ortKatilan: 54,
+        duzey: "Çok İyi [ Değişti ]",
+        hasTScore: false,
+        butTarihi: "02.07.2026",
+        butKatilan: 16,
+        final: [
+          { harf: "AA", min: 80, max: 100, sayi: 19 },
+          { harf: "BA", min: 73, max: 79.99, sayi: 6 },
+          { harf: "BB", min: 66, max: 72.99, sayi: 7 },
+          { harf: "CB", min: 57, max: 65.99, sayi: 14 },
+          { harf: "CC", min: 48, max: 56.99, sayi: 4 },
+          { harf: "DC", min: 40, max: 47.99, sayi: 11 },
+          { harf: "DD", min: 25, max: 39.99, sayi: 5 },
+          { harf: "FD", min: 10, max: 24.99, sayi: 3 },
+          { harf: "FF", min: 0, max: 9.99, sayi: 14 }
+        ],
+        but: [
+          { harf: "BB", min: 66, max: 72.99, sayi: 1 },
+          { harf: "CB", min: 57, max: 65.99, sayi: 2 },
+          { harf: "CC", min: 48, max: 56.99, sayi: 1 },
+          { harf: "DC", min: 40, max: 47.99, sayi: 4 },
+          { harf: "DD", min: 25, max: 39.99, sayi: 5 },
+          { harf: "FD", min: 10, max: 24.99, sayi: 3 }
+        ],
+        sinavlar: [
+          { ad: "Ara Sınav", oran: "%30", giren: 74, toplam: 83, ort: 58.51 },
+          { ad: "Ara Sınav2", oran: "%30", giren: 74, toplam: 83, ort: 65.88 },
+          { ad: "Vize Mazeret", oran: "%30", giren: 1, toplam: 1, ort: 40.00 },
+          { ad: "Vize 2 Mazeret", oran: "%30", giren: 1, toplam: 1, ort: 80.00 },
+          { ad: "Final", oran: "%40", giren: 65, toplam: 83, ort: 61.46 },
+          { ad: "Bütünleme", oran: "%40", giren: 16, toplam: 37, ort: 42.50 }
+        ]
+      },
+      {
+        dersKodu: "MAT1320",
+        dersAdi: "Lineer Cebir",
+        fakulte: "Fen-Edebiyat - Matematik",
+        kategori: "2",
+        donem: "2025-2026 Bahar",
+        hoca: "Doç. Dr. Muttalip Özavşar",
+        degerlendirme: "Bağıl",
+        degistirildi: true,
+        sonucTarihi: "28.06.2026",
+        ortalama: 56.72,
+        stdSapma: 12.69,
+        katilan: 94,
+        ortKatilan: 53,
+        duzey: "Ortanın Üstü [ Değişti ]",
+        hasTScore: false,
+        butTarihi: "06.07.2026",
+        butKatilan: 24,
+        final: [
+          { harf: "AA", min: 78, max: 100, sayi: 6 },
+          { harf: "BA", min: 68, max: 77.99, sayi: 8 },
+          { harf: "BB", min: 60, max: 67.99, sayi: 9 },
+          { harf: "CB", min: 52, max: 59.99, sayi: 27 },
+          { harf: "CC", min: 44, max: 51.99, sayi: 14 },
+          { harf: "DC", min: 40, max: 43.99, sayi: 7 },
+          { harf: "DD", min: 25, max: 39.99, sayi: 5 },
+          { harf: "FD", min: 10, max: 24.99, sayi: 4 },
+          { harf: "FF", min: 0, max: 9.99, sayi: 16 }
+        ],
+        but: [
+          { harf: "BA", min: 68, max: 77.99, sayi: 2 },
+          { harf: "CB", min: 52, max: 59.99, sayi: 9 },
+          { harf: "CC", min: 44, max: 51.99, sayi: 5 },
+          { harf: "DC", min: 40, max: 43.99, sayi: 3 },
+          { harf: "DD", min: 25, max: 39.99, sayi: 3 },
+          { harf: "FD", min: 10, max: 24.99, sayi: 2 }
+        ],
+        sinavlar: [
+          { ad: "Ara Sınav", oran: "%40", giren: 86, toplam: 96, ort: 47.44 },
+          { ad: "Vize Mazeret", oran: "%40", giren: 4, toplam: 4, ort: 60.00 },
+          { ad: "Kısa Sınav", oran: "%20", giren: 85, toplam: 96, ort: 51.53 },
+          { ad: "Final", oran: "%40", giren: 72, toplam: 96, ort: 48.61 },
+          { ad: "Bütünleme", oran: "%40", giren: 24, toplam: 48, ort: 56.67 }
+        ]
+      },
+      {
+        dersKodu: "MDB1013",
+        program: "uss",
+        dersAdi: "Temel Japonca 1",
+        fakulte: "Yabancı Diller Y.O. - MDR",
+        kategori: "uss",
+        donem: "2025-2026 Bahar",
+        hoca: "Öğr. Gör. Kadriye Tuna",
+        degerlendirme: "Manuel / Mutlak",
+        degistirildi: false,
+        sonucTarihi: "23.06.2026",
+        ortalama: null,
+        stdSapma: null,
+        katilan: 46,
+        ortKatilan: 46,
+        duzey: "",
+        hasTScore: false,
+        butTarihi: "03.07.2026",
+        butKatilan: 19,
+        final: [
+          { harf: "AA", min: null, max: null, sayi: 16 },
+          { harf: "BA", min: null, max: null, sayi: 8 },
+          { harf: "BB", min: null, max: null, sayi: 8 },
+          { harf: "CB", min: null, max: null, sayi: 1 },
+          { harf: "CC", min: null, max: null, sayi: 3 },
+          { harf: "DC", min: null, max: null, sayi: 2 },
+          { harf: "FD", min: null, max: null, sayi: 2 },
+          { harf: "FF", min: null, max: null, sayi: 6 }
+        ],
+        but: [
+          { harf: "AA", min: null, max: null, sayi: 3 },
+          { harf: "BA", min: null, max: null, sayi: 4 },
+          { harf: "CC", min: null, max: null, sayi: 2 },
+          { harf: "DC", min: null, max: null, sayi: 2 },
+          { harf: "FD", min: null, max: null, sayi: 2 },
+          { harf: "FF", min: null, max: null, sayi: 6 }
+        ],
+        sinavlar: []
+      },
+      {
+        dersKodu: "MEM2112",
+        dersAdi: "Mühendislik Malzemeleri",
+        fakulte: "Kimya-Metalurji - Metalurji ve Malzeme Mühendisliği",
+        kategori: "2",
+        donem: "2025-2026 Bahar",
+        hoca: "Doç. Dr. Işıl Kerti",
+        degerlendirme: "Bağıl",
+        degistirildi: true,
+        sonucTarihi: "25.06.2026",
+        ortalama: 51.52,
+        stdSapma: 9.45,
+        katilan: 102,
+        ortKatilan: 56,
+        duzey: "Orta [ Değişti ]",
+        hasTScore: false,
+        butTarihi: "05.07.2026",
+        butKatilan: 27,
+        final: [
+          { harf: "AA", min: 70, max: 100, sayi: 2 },
+          { harf: "BA", min: 60, max: 69.99, sayi: 15 },
+          { harf: "BB", min: 55, max: 59.99, sayi: 9 },
+          { harf: "CB", min: 50, max: 54.99, sayi: 13 },
+          { harf: "CC", min: 45, max: 49.99, sayi: 12 },
+          { harf: "DC", min: 40, max: 44.99, sayi: 25 },
+          { harf: "DD", min: 25, max: 39.99, sayi: 2 },
+          { harf: "FD", min: 10, max: 24.99, sayi: 6 },
+          { harf: "FF", min: 0, max: 9.99, sayi: 7 },
+          { harf: "F0", min: null, max: null, sayi: 11 }
+        ],
+        but: [
+          { harf: "BA", min: 60, max: 69.99, sayi: 2 },
+          { harf: "BB", min: 55, max: 59.99, sayi: 1 },
+          { harf: "CB", min: 50, max: 54.99, sayi: 4 },
+          { harf: "CC", min: 45, max: 49.99, sayi: 2 },
+          { harf: "DC", min: 40, max: 44.99, sayi: 12 },
+          { harf: "DD", min: 25, max: 39.99, sayi: 1 },
+          { harf: "FD", min: 10, max: 24.99, sayi: 5 }
+        ],
+        sinavlar: [
+          { ad: "Ara Sınav", oran: "%35", giren: 90, toplam: 102, ort: 41.63 },
+          { ad: "Kısa Sınav", oran: "%25", giren: 86, toplam: 102, ort: 47.15 },
+          { ad: "Vize 2 Mazeret", oran: "%25", giren: 2, toplam: 2, ort: 38.50 },
+          { ad: "Vize Mazeret", oran: "%35", giren: 4, toplam: 4, ort: 50.50 },
+          { ad: "Final", oran: "%40", giren: 86, toplam: 102, ort: 42.09 },
+          { ad: "Bütünleme", oran: "%40", giren: 27, toplam: 49, ort: 49.37 }
+        ]
+      },
+      {
+        dersKodu: "MEM2222",
+        dersAdi: "Malzemelerin Mikroyapısal Analizi",
+        fakulte: "Kimya-Metalurji - Metalurji ve Malzeme Mühendisliği",
+        kategori: "2",
+        donem: "2025-2026 Bahar",
+        hoca: "Doç. Dr. Işıl Kerti",
+        degerlendirme: "Bağıl",
+        degistirildi: true,
+        sonucTarihi: "25.06.2026",
+        ortalama: 50.83,
+        stdSapma: 7.88,
+        katilan: 80,
+        ortKatilan: 52,
+        duzey: "Orta [ Değişti ]",
+        hasTScore: false,
+        butTarihi: "05.07.2026",
+        butKatilan: 21,
+        final: [
+          { harf: "AA", min: 70, max: 100, sayi: 3 },
+          { harf: "BA", min: 60, max: 69.99, sayi: 7 },
+          { harf: "BB", min: 55, max: 59.99, sayi: 8 },
+          { harf: "CB", min: 50, max: 54.99, sayi: 19 },
+          { harf: "CC", min: 45, max: 49.99, sayi: 13 },
+          { harf: "DC", min: 40, max: 44.99, sayi: 11 },
+          { harf: "DD", min: 25, max: 39.99, sayi: 1 },
+          { harf: "FD", min: 10, max: 24.99, sayi: 9 },
+          { harf: "FF", min: 0, max: 9.99, sayi: 6 },
+          { harf: "F0", min: null, max: null, sayi: 3 }
+        ],
+        but: [
+          { harf: "CB", min: 50, max: 54.99, sayi: 3 },
+          { harf: "CC", min: 45, max: 49.99, sayi: 4 },
+          { harf: "DC", min: 40, max: 44.99, sayi: 3 },
+          { harf: "DD", min: 25, max: 39.99, sayi: 1 },
+          { harf: "FD", min: 10, max: 24.99, sayi: 7 },
+          { harf: "FF", min: 0, max: 9.99, sayi: 3 }
+        ],
+        sinavlar: [
+          { ad: "Ara Sınav", oran: "%35", giren: 77, toplam: 80, ort: 37.57 },
+          { ad: "Kısa Sınav", oran: "%25", giren: 75, toplam: 80, ort: 47.16 },
+          { ad: "Vize 2 Mazeret", oran: "%25", giren: 1, toplam: 1, ort: 22.00 },
+          { ad: "Vize Mazeret", oran: "%35", giren: 2, toplam: 2, ort: 51.00 },
+          { ad: "Final", oran: "%40", giren: 76, toplam: 80, ort: 45.82 },
+          { ad: "Bütünleme", oran: "%40", giren: 21, toplam: 34, ort: 38.81 }
+        ]
+      },
+      {
+        dersKodu: "MEM2902",
+        dersAdi: "Çözelti Termodinamiği",
+        fakulte: "Kimya-Metalurji - Metalurji ve Malzeme Mühendisliği",
+        kategori: "2",
+        donem: "2025-2026 Bahar",
+        hoca: "Doç. Dr. Nilüfer Duygulu",
+        degerlendirme: "Bağıl",
+        degistirildi: true,
+        sonucTarihi: "26.06.2026",
+        ortalama: 67.74,
+        stdSapma: 14.53,
+        katilan: 91,
+        ortKatilan: 46,
+        duzey: "Çok İyi [ Değişti ]",
+        hasTScore: false,
+        butTarihi: "02.07.2026",
+        butKatilan: 28,
+        final: [
+          { harf: "AA", min: 85, max: 100, sayi: 9 },
+          { harf: "BA", min: 78, max: 84.99, sayi: 6 },
+          { harf: "BB", min: 69, max: 77.99, sayi: 14 },
+          { harf: "CB", min: 60, max: 68.99, sayi: 6 },
+          { harf: "CC", min: 51, max: 59.99, sayi: 21 },
+          { harf: "DC", min: 40, max: 50.99, sayi: 7 },
+          { harf: "DD", min: 25, max: 39.99, sayi: 2 },
+          { harf: "FD", min: 10, max: 24.99, sayi: 6 },
+          { harf: "FF", min: 0, max: 9.99, sayi: 20 }
+        ],
+        but: [
+          { harf: "AA", min: 85, max: 100, sayi: 1 },
+          { harf: "BA", min: 78, max: 84.99, sayi: 1 },
+          { harf: "BB", min: 69, max: 77.99, sayi: 2 },
+          { harf: "CB", min: 60, max: 68.99, sayi: 2 },
+          { harf: "CC", min: 51, max: 59.99, sayi: 7 },
+          { harf: "DC", min: 40, max: 50.99, sayi: 5 },
+          { harf: "DD", min: 25, max: 39.99, sayi: 2 },
+          { harf: "FD", min: 10, max: 24.99, sayi: 4 },
+          { harf: "FF", min: 0, max: 9.99, sayi: 4 }
+        ],
+        sinavlar: [
+          { ad: "Ara Sınav", oran: "%50", giren: 76, toplam: 91, ort: 51.47 },
+          { ad: "Vize Mazeret", oran: "%50", giren: 4, toplam: 4, ort: 46.25 },
+          { ad: "Ara Sınav2", oran: "%10", giren: 79, toplam: 91, ort: 93.67 },
+          { ad: "Final", oran: "%40", giren: 72, toplam: 91, ort: 51.10 },
+          { ad: "Bütünleme", oran: "%40", giren: 28, toplam: 48, ort: 49.46 }
+        ]
+      },
+      {
+        dersKodu: "MEM2962",
+        dersAdi: "Üretim Metalürjisi Prensipleri",
+        fakulte: "Kimya-Metalurji - Metalurji ve Malzeme Mühendisliği",
+        kategori: "2",
+        donem: "2025-2026 Bahar",
+        hoca: "Doç. Dr. Burak Birol",
+        degerlendirme: "Bağıl",
+        degistirildi: true,
+        sonucTarihi: "23.06.2026",
+        ortalama: 54,
+        stdSapma: 10.11,
+        katilan: 121,
+        ortKatilan: 90,
+        duzey: "Ortanın Üstü [ Değişti ]",
+        hasTScore: false,
+        butTarihi: "03.07.2026",
+        butKatilan: 17,
+        final: [
+          { harf: "AA", min: 80, max: 100, sayi: 1 },
+          { harf: "BA", min: 71, max: 79.99, sayi: 9 },
+          { harf: "BB", min: 61, max: 70.99, sayi: 12 },
+          { harf: "CB", min: 53, max: 60.99, sayi: 28 },
+          { harf: "CC", min: 46, max: 52.99, sayi: 30 },
+          { harf: "DC", min: 40, max: 45.99, sayi: 14 },
+          { harf: "DD", min: 25, max: 39.99, sayi: 3 },
+          { harf: "FD", min: 10, max: 24.99, sayi: 6 },
+          { harf: "FF", min: 0, max: 9.99, sayi: 16 },
+          { harf: "F0", min: null, max: null, sayi: 2 }
+        ],
+        but: [
+          { harf: "BB", min: 61, max: 70.99, sayi: 1 },
+          { harf: "CB", min: 53, max: 60.99, sayi: 2 },
+          { harf: "CC", min: 46, max: 52.99, sayi: 2 },
+          { harf: "DC", min: 40, max: 45.99, sayi: 2 },
+          { harf: "FD", min: 10, max: 24.99, sayi: 4 },
+          { harf: "FF", min: 0, max: 9.99, sayi: 6 }
+        ],
+        sinavlar: [
+          { ad: "Ara Sınav", oran: "%40", giren: 117, toplam: 121, ort: 51.56 },
+          { ad: "Vize Mazeret", oran: "%40", giren: 1, toplam: 1, ort: 30.00 },
+          { ad: "Kısa Sınav", oran: "%20", giren: 111, toplam: 121, ort: 51.40 },
+          { ad: "Vize 2 Mazeret", oran: "%20", giren: 1, toplam: 1, ort: 85.00 },
+          { ad: "Yarıyıl Sonu Sınavı", oran: "%40", giren: 111, toplam: 121, ort: 46.60 },
+          { ad: "Bütünleme", oran: "%40", giren: 17, toplam: 44, ort: 27.35 }
+        ]
+      },
+      {
+        dersKodu: "MEM3622",
+        dersAdi: "Plastik Şekillendirme Teknolojisi",
+        fakulte: "Kimya-Metalurji - Metalurji ve Malzeme Mühendisliği",
+        kategori: "mes1",
+        donem: "2025-2026 Bahar",
+        hoca: "Doç. Dr. Yaman Erarslan",
+        degerlendirme: "Bağıl",
+        degistirildi: true,
+        sonucTarihi: "24.06.2026",
+        ortalama: 56.05,
+        stdSapma: 8.34,
+        katilan: 23,
+        ortKatilan: 19,
+        duzey: "Ortanın Üstü [ Değişti ]",
+        hasTScore: false,
+        butTarihi: "01.07.2026",
+        butKatilan: 2,
+        final: [
+          { harf: "AA", min: 70, max: 100, sayi: 1 },
+          { harf: "BA", min: 65, max: 69.99, sayi: 2 },
+          { harf: "BB", min: 60, max: 64.99, sayi: 3 },
+          { harf: "CB", min: 55, max: 59.99, sayi: 5 },
+          { harf: "CC", min: 50, max: 54.99, sayi: 3 },
+          { harf: "DC", min: 45, max: 49.99, sayi: 6 },
+          { harf: "FF", min: 0, max: 9.99, sayi: 3 }
+        ],
+        but: [
+          { harf: "DC", min: 45, max: 49.99, sayi: 2 }
+        ],
+        sinavlar: [
+          { ad: "1.Vize", oran: "%30", giren: 22, toplam: 23, ort: 48.41 },
+          { ad: "Ara Sınav2", oran: "%30", giren: 20, toplam: 23, ort: 63.25 },
+          { ad: "Final", oran: "%40", giren: 20, toplam: 23, ort: 52.50 },
+          { ad: "Bütünleme", oran: "%40", giren: 2, toplam: 9, ort: 50.00 }
+        ]
+      },
+      {
+        dersKodu: "MEM3932",
+        dersAdi: "Döküm Teknolojisi",
+        fakulte: "Kimya-Metalurji - Metalurji ve Malzeme Mühendisliği",
+        kategori: "3",
+        donem: "2025-2026 Bahar",
+        hoca: "Dr. Öğr. Üyesi Serhat Acar",
+        degerlendirme: "Bağıl",
+        degistirildi: true,
+        sonucTarihi: "24.06.2026",
+        ortalama: 55.86,
+        stdSapma: 13.46,
+        katilan: 71,
+        ortKatilan: 49,
+        duzey: "Ortanın Üstü [ Değişti ]",
+        hasTScore: false,
+        butTarihi: "03.07.2026",
+        butKatilan: 17,
+        final: [
+          { harf: "AA", min: 80, max: 100, sayi: 3 },
+          { harf: "BA", min: 70, max: 79.99, sayi: 7 },
+          { harf: "BB", min: 60, max: 69.99, sayi: 9 },
+          { harf: "CB", min: 52, max: 59.99, sayi: 11 },
+          { harf: "CC", min: 46, max: 51.99, sayi: 10 },
+          { harf: "DC", min: 40, max: 45.99, sayi: 15 },
+          { harf: "DD", min: 25, max: 39.99, sayi: 1 },
+          { harf: "FD", min: 10, max: 24.99, sayi: 7 },
+          { harf: "FF", min: 0, max: 9.99, sayi: 8 }
+        ],
+        but: [
+          { harf: "CB", min: 52, max: 59.99, sayi: 1 },
+          { harf: "CC", min: 46, max: 51.99, sayi: 2 },
+          { harf: "DC", min: 40, max: 45.99, sayi: 6 },
+          { harf: "DD", min: 25, max: 39.99, sayi: 1 },
+          { harf: "FD", min: 10, max: 24.99, sayi: 5 },
+          { harf: "FF", min: 0, max: 9.99, sayi: 2 }
+        ],
+        sinavlar: [
+          { ad: "Ara Sınav", oran: "%40", giren: 69, toplam: 71, ort: 41.74 },
+          { ad: "Kısa Sınav", oran: "%20", giren: 67, toplam: 71, ort: 53.34 },
+          { ad: "Final", oran: "%40", giren: 64, toplam: 71, ort: 50.86 },
+          { ad: "Bütünleme", oran: "%40", giren: 17, toplam: 34, ort: 39.47 }
+        ]
+      },
+      {
+        dersKodu: "MEM3932",
+        dersAdi: "Döküm Teknolojisi",
+        fakulte: "Kimya-Metalurji - Metalurji ve Malzeme Mühendisliği",
+        kategori: "3",
+        donem: "2025-2026 Bahar",
+        hoca: "Prof. Dr. Kerem Altuğ Güler",
+        degerlendirme: "Bağıl",
+        degistirildi: true,
+        sonucTarihi: "24.06.2026",
+        ortalama: 53.42,
+        stdSapma: 10.26,
+        katilan: 84,
+        ortKatilan: 69,
+        duzey: "Ortanın Üstü [ Değişti ]",
+        hasTScore: false,
+        butTarihi: "03.07.2026",
+        butKatilan: 11,
+        final: [
+          { harf: "AA", min: 80, max: 100, sayi: 1 },
+          { harf: "BA", min: 70, max: 79.99, sayi: 3 },
+          { harf: "BB", min: 60, max: 69.99, sayi: 16 },
+          { harf: "CB", min: 52, max: 59.99, sayi: 21 },
+          { harf: "CC", min: 46, max: 51.99, sayi: 13 },
+          { harf: "DC", min: 40, max: 45.99, sayi: 14 },
+          { harf: "DD", min: 25, max: 39.99, sayi: 4 },
+          { harf: "FD", min: 10, max: 24.99, sayi: 3 },
+          { harf: "FF", min: 0, max: 9.99, sayi: 9 }
+        ],
+        but: [
+          { harf: "CC", min: 46, max: 51.99, sayi: 2 },
+          { harf: "DC", min: 40, max: 45.99, sayi: 2 },
+          { harf: "DD", min: 25, max: 39.99, sayi: 2 },
+          { harf: "FD", min: 10, max: 24.99, sayi: 2 },
+          { harf: "FF", min: 0, max: 9.99, sayi: 3 }
+        ],
+        sinavlar: [
+          { ad: "Ara Sınav", oran: "%40", giren: 79, toplam: 84, ort: 42.37 },
+          { ad: "Vize Mazeret", oran: "%40", giren: 3, toplam: 3, ort: 45.00 },
+          { ad: "Kısa Sınav", oran: "%20", giren: 78, toplam: 84, ort: 54.15 },
+          { ad: "Vize 2 Mazeret", oran: "%20", giren: 1, toplam: 1, ort: 63.00 },
+          { ad: "Final", oran: "%40", giren: 79, toplam: 84, ort: 54.57 },
+          { ad: "Bütünleme", oran: "%40", giren: 11, toplam: 32, ort: 41.55 }
+        ]
+      },
+      {
+        dersKodu: "MEM4302",
+        dersAdi: "Kalite Yönetimi",
+        fakulte: "Kimya-Metalurji - Metalurji ve Malzeme Mühendisliği",
+        kategori: "4",
+        donem: "2025-2026 Bahar",
+        hoca: "Doç. Dr. Nilüfer Duygulu",
+        degerlendirme: "Bağıl",
+        degistirildi: true,
+        sonucTarihi: "26.06.2026",
+        ortalama: 75.72,
+        stdSapma: 8.8,
+        katilan: 95,
+        ortKatilan: 85,
+        duzey: "Mükemmel [ Değişti ]",
+        hasTScore: false,
+        butTarihi: "02.07.2026",
+        butKatilan: 8,
+        final: [
+          { harf: "AA", min: 85, max: 100, sayi: 18 },
+          { harf: "BA", min: 75, max: 84.99, sayi: 31 },
+          { harf: "BB", min: 69, max: 74.99, sayi: 24 },
+          { harf: "CB", min: 60, max: 68.99, sayi: 14 },
+          { harf: "CC", min: 51, max: 59.99, sayi: 6 },
+          { harf: "FF", min: 0, max: 9.99, sayi: 2 }
+        ],
+        but: [
+          { harf: "BA", min: 75, max: 84.99, sayi: 1 },
+          { harf: "BB", min: 69, max: 74.99, sayi: 2 },
+          { harf: "CB", min: 60, max: 68.99, sayi: 3 },
+          { harf: "CC", min: 51, max: 59.99, sayi: 2 }
+        ],
+        sinavlar: [
+          { ad: "Ara Sınav", oran: "%40", giren: 90, toplam: 95, ort: 75.16 },
+          { ad: "Vize Mazeret", oran: "%40", giren: 3, toplam: 3, ort: 63.67 },
+          { ad: "Ara Sınav2", oran: "%20", giren: 93, toplam: 95, ort: 98.12 },
+          { ad: "Final", oran: "%40", giren: 93, toplam: 95, ort: 61.28 },
+          { ad: "Bütünleme", oran: "%40", giren: 8, toplam: 10, ort: 55.75 }
+        ]
+      },
+      {
+        dersKodu: "MEM4452",
+        dersAdi: "Tesis Organizasyonu ve Yönetimi",
+        fakulte: "Kimya-Metalurji - Metalurji ve Malzeme Mühendisliği",
+        kategori: "mes1",
+        donem: "2025-2026 Bahar",
+        hoca: "Dr. Öğr. Üyesi Oğuzhan Avcıata",
+        degerlendirme: "Manuel / Mutlak",
+        degistirildi: false,
+        sonucTarihi: "24.06.2026",
+        ortalama: null,
+        stdSapma: null,
+        katilan: 48,
+        ortKatilan: 48,
+        duzey: "",
+        hasTScore: false,
+        butTarihi: "",
+        butKatilan: 0,
+        final: [
+          { harf: "AA", min: null, max: null, sayi: 48 }
+        ],
+        but: [],
+        sinavlar: []
+      },
+      {
+        dersKodu: "MEM4492",
+        dersAdi: "Kompozit Malzemeler",
+        fakulte: "Kimya-Metalurji - Metalurji ve Malzeme Mühendisliği",
+        kategori: "4",
+        donem: "2025-2026 Bahar",
+        hoca: "Doç. Dr. Aylin Altınbay",
+        degerlendirme: "Bağıl",
+        degistirildi: true,
+        sonucTarihi: "26.06.2026",
+        ortalama: 70.84,
+        stdSapma: 12.14,
+        katilan: 96,
+        ortKatilan: 92,
+        duzey: "Mükemmel [ Değişti ]",
+        hasTScore: false,
+        butTarihi: "02.07.2026",
+        butKatilan: 1,
+        final: [
+          { harf: "AA", min: 80, max: 100, sayi: 29 },
+          { harf: "BA", min: 70, max: 79.99, sayi: 28 },
+          { harf: "BB", min: 65, max: 69.99, sayi: 9 },
+          { harf: "CB", min: 60, max: 64.99, sayi: 9 },
+          { harf: "CC", min: 50, max: 59.99, sayi: 14 },
+          { harf: "DC", min: 40, max: 49.99, sayi: 4 },
+          { harf: "FD", min: 10, max: 24.99, sayi: 1 },
+          { harf: "FF", min: 0, max: 9.99, sayi: 2 }
+        ],
+        but: [
+          { harf: "AA", min: 80, max: 100, sayi: 1 }
+        ],
+        sinavlar: [
+          { ad: "Ara Sınav", oran: "%40", giren: 92, toplam: 96, ort: 60.86 },
+          { ad: "Vize Mazeret", oran: "%40", giren: 3, toplam: 3, ort: 60.67 },
+          { ad: "Kısa Sınav", oran: "%20", giren: 95, toplam: 96, ort: 78.47 },
+          { ad: "Vize 2 Mazeret", oran: "%20", giren: 1, toplam: 1, ort: 70.00 },
+          { ad: "Final", oran: "%40", giren: 94, toplam: 96, ort: 75.12 },
+          { ad: "Bütünleme", oran: "%40", giren: 1, toplam: 8, ort: 79.00 }
+        ]
+      },
+      {
+        dersKodu: "MEM4961",
+        dersAdi: "Nadir ve Kıymetli Metaller Metalurjisi",
+        fakulte: "Kimya-Metalurji - Metalurji ve Malzeme Mühendisliği",
+        kategori: "mes1",
+        donem: "2025-2026 Bahar",
+        hoca: "Dr. Öğr. Üyesi Oğuzhan Avcıata",
+        degerlendirme: "Manuel / Mutlak",
+        degistirildi: false,
+        sonucTarihi: "24.06.2026",
+        ortalama: null,
+        stdSapma: null,
+        katilan: 51,
+        ortKatilan: 51,
+        duzey: "",
+        hasTScore: false,
+        butTarihi: "",
+        butKatilan: 0,
+        final: [
+          { harf: "AA", min: null, max: null, sayi: 51 }
+        ],
+        but: [],
+        sinavlar: []
+      },
+
+      // ==================== 2025-2026 GÜZ (18 KAYIT) ====================
+      {
+        dersKodu: "MEM3421",
+        dersAdi: "Demirdışı Metaller Metalurjisi",
+        fakulte: "Kimya-Metalurji - Metalurji ve Malzeme Mühendisliği",
+        kategori: "mes3",
+        donem: "2025-2026 Güz",
+        hoca: "Dr. Öğr. Üyesi Serhat Acar",
+        degerlendirme: "Bağıl",
+        degistirildi: true,
+        sonucTarihi: "23.01.2026",
+        ortalama: 38.24,
+        stdSapma: 29.74,
+        katilan: 34,
+        ortKatilan: 25,
+        duzey: "Kötü [ Değişti ]",
+        hasTScore: false,
+        butTarihi: "27.01.2026",
+        butKatilan: 6,
+        final: [
+          { harf: "AA", min: 75, max: 100, sayi: 4 },
+          { harf: "BA", min: 70, max: 74.99, sayi: 2 },
+          { harf: "BB", min: 65, max: 69.99, sayi: 2 },
+          { harf: "CB", min: 53, max: 64.99, sayi: 3 },
+          { harf: "CC", min: 44, max: 52.99, sayi: 2 },
+          { harf: "DC", min: 40, max: 43.99, sayi: 3 },
+          { harf: "DD", min: 25, max: 39.99, sayi: 4 },
+          { harf: "FF", min: 0, max: 9.99, sayi: 5 },
+          { harf: "F0", min: null, max: null, sayi: 9 }
+        ],
+        but: [
+          { harf: "AA", min: 75, max: 100, sayi: 1 },
+          { harf: "CC", min: 44, max: 52.99, sayi: 1 },
+          { harf: "DD", min: 25, max: 39.99, sayi: 3 },
+          { harf: "FF", min: 0, max: 9.99, sayi: 1 }
+        ],
+        sinavlar: [
+          { ad: "Ara Sınav", oran: "%40", giren: 27, toplam: 34, ort: 36.70 },
+          { ad: "Kısa Sınav", oran: "%20", giren: 23, toplam: 34, ort: 69.13 },
+          { ad: "Vize Mazeret", oran: "%40", giren: 1, toplam: 1, ort: 42.00 },
+          { ad: "Final", oran: "%40", giren: 20, toplam: 34, ort: 50.20 },
+          { ad: "Bütünleme", oran: "%40", giren: 6, toplam: 14, ort: 39.50 }
+        ]
+      },
+      {
+        dersKodu: "MEM3501",
+        dersAdi: "Kaynak Teknolojisi",
+        fakulte: "Kimya-Metalurji - Metalurji ve Malzeme Mühendisliği",
+        kategori: "mes1",
+        donem: "2025-2026 Güz",
+        hoca: "Doç. Dr. Rıdvan Gecü",
+        degerlendirme: "Bağıl",
+        degistirildi: true,
+        sonucTarihi: "16.01.2026",
+        ortalama: 64.72,
+        stdSapma: 13.47,
+        katilan: 50,
+        ortKatilan: 47,
+        duzey: "Çok İyi [ Değişti ]",
+        hasTScore: false,
+        butTarihi: "26.01.2026",
+        butKatilan: 3,
+        final: [
+          { harf: "AA", min: 81, max: 100, sayi: 6 },
+          { harf: "BA", min: 78, max: 80.99, sayi: 7 },
+          { harf: "BB", min: 67, max: 77.99, sayi: 11 },
+          { harf: "CB", min: 56, max: 66.99, sayi: 9 },
+          { harf: "CC", min: 47, max: 55.99, sayi: 12 },
+          { harf: "DC", min: 40, max: 46.99, sayi: 4 },
+          { harf: "FF", min: 0, max: 9.99, sayi: 1 }
+        ],
+        but: [
+          { harf: "CB", min: 56, max: 66.99, sayi: 1 },
+          { harf: "DC", min: 40, max: 46.99, sayi: 2 }
+        ],
+        sinavlar: [
+          { ad: "Ara Sınav", oran: "%30", giren: 50, toplam: 50, ort: 68.70 },
+          { ad: "Ara Sınav2", oran: "%30", giren: 49, toplam: 50, ort: 58.16 },
+          { ad: "Final", oran: "%40", giren: 49, toplam: 50, ort: 62.92 },
+          { ad: "Bütünleme", oran: "%40", giren: 3, toplam: 6, ort: 51.67 }
+        ]
+      },
+      {
+        dersKodu: "MEM3521",
+        dersAdi: "Seramiklerin Üretim Yöntemleri",
+        fakulte: "Kimya-Metalurji - Metalurji ve Malzeme Mühendisliği",
+        kategori: "mes1",
+        donem: "2025-2026 Güz",
+        hoca: "Dr. Öğr. Üyesi Oğuzhan Avcıata",
+        degerlendirme: "Manuel / Mutlak",
+        degistirildi: false,
+        sonucTarihi: "24.01.2026",
+        ortalama: null,
+        stdSapma: null,
+        katilan: 70,
+        ortKatilan: 70,
+        duzey: "",
+        hasTScore: false,
+        butTarihi: "",
+        butKatilan: 0,
+        final: [
+          { harf: "AA", min: null, max: null, sayi: 70 }
+        ],
+        but: [],
+        sinavlar: []
+      },
+      {
+        dersKodu: "MEM3561",
+        dersAdi: "Talaşlı İmalat Teknolojisi",
+        fakulte: "Kimya-Metalurji - Metalurji ve Malzeme Mühendisliği",
+        kategori: "mes1",
+        donem: "2025-2026 Güz",
+        hoca: "Doç. Dr. Yaman Erarslan",
+        degerlendirme: "Bağıl",
+        degistirildi: false,
+        sonucTarihi: "21.01.2026",
+        ortalama: 63.75,
+        stdSapma: 11.14,
+        katilan: 17,
+        ortKatilan: 16,
+        duzey: "Çok İyi",
+        hasTScore: true,
+        butTarihi: "28.01.2026",
+        butKatilan: 2,
+        final: [
+          { harf: "AA", min: 76, max: 100, tMin: 61, tMax: 100, sayi: 2 },
+          { harf: "BA", min: 71, max: 75.99, tMin: 56, tMax: 60.99, sayi: 4 },
+          { harf: "BB", min: 65, max: 70.99, tMin: 51, tMax: 55.99, sayi: 3 },
+          { harf: "CB", min: 60, max: 64.99, tMin: 46, tMax: 50.99, sayi: 2 },
+          { harf: "CC", min: 54, max: 59.99, tMin: 41, tMax: 45.99, sayi: 1 },
+          { harf: "DC", min: 49, max: 53.99, tMin: 36, tMax: 40.99, sayi: 4 },
+          { harf: "FF", min: 0, max: 48.99, tMin: 0, tMax: 25.99, sayi: 1 }
+        ],
+        but: [
+          { harf: "CB", min: 60, max: 100, tMin: 46, tMax: 50.99, sayi: 1 },
+          { harf: "CC", min: 54, max: 59.99, tMin: 41, tMax: 45.99, sayi: 1 }
+        ],
+        sinavlar: [
+          { ad: "Vize", oran: "%30", giren: 15, toplam: 17, ort: 57.67 },
+          { ad: "Vize 2", oran: "%30", giren: 16, toplam: 17, ort: 72.13 },
+          { ad: "Vize Mazeret", oran: "%30", giren: 1, toplam: 1, ort: 40.00 },
+          { ad: "Final", oran: "%40", giren: 16, toplam: 17, ort: 62.50 },
+          { ad: "Bütünleme", oran: "%40", giren: 2, toplam: 7, ort: 72.50 }
+        ]
+      },
+      {
+        dersKodu: "MEM3581",
+        dersAdi: "İleri Seramikler",
+        fakulte: "Kimya-Metalurji - Metalurji ve Malzeme Mühendisliği",
+        kategori: "mes1",
+        donem: "2025-2026 Güz",
+        hoca: "Doç. Dr. Buğra Çiçek",
+        degerlendirme: "Bağıl",
+        degistirildi: true,
+        sonucTarihi: "24.01.2026",
+        ortalama: 61,
+        stdSapma: 10.94,
+        katilan: 38,
+        ortKatilan: 33,
+        duzey: "İyi [ Değişti ]",
+        hasTScore: false,
+        butTarihi: "01.02.2026",
+        butKatilan: 5,
+        final: [
+          { harf: "AA", min: 76, max: 100, sayi: 3 },
+          { harf: "BA", min: 69, max: 75.99, sayi: 4 },
+          { harf: "BB", min: 62, max: 68.99, sayi: 8 },
+          { harf: "CB", min: 55, max: 61.99, sayi: 10 },
+          { harf: "CC", min: 48, max: 54.99, sayi: 9 },
+          { harf: "DC", min: 40, max: 47.99, sayi: 2 },
+          { harf: "FD", min: 10, max: 24.99, sayi: 1 },
+          { harf: "FF", min: 0, max: 9.99, sayi: 1 }
+        ],
+        but: [
+          { harf: "CC", min: 48, max: 54.99, sayi: 3 },
+          { harf: "DC", min: 40, max: 47.99, sayi: 1 },
+          { harf: "FD", min: 10, max: 24.99, sayi: 1 }
+        ],
+        sinavlar: [
+          { ad: "Ara Sınav", oran: "%40", giren: 38, toplam: 38, ort: 50.47 },
+          { ad: "Ödev", oran: "%20", giren: 37, toplam: 38, ort: 83.81 },
+          { ad: "Final", oran: "%40", giren: 36, toplam: 38, ort: 53.31 },
+          { ad: "Bütünleme", oran: "%40", giren: 5, toplam: 7, ort: 42.80 }
+        ]
+      },
+      {
+        dersKodu: "MEM3911",
+        dersAdi: "Katılaşma Prensipleri",
+        fakulte: "Kimya-Metalurji - Metalurji ve Malzeme Mühendisliği",
+        kategori: "3",
+        donem: "2025-2026 Güz",
+        hoca: "Prof. Dr. Kerem Altuğ Güler",
+        degerlendirme: "Bağıl",
+        degistirildi: true,
+        sonucTarihi: "21.01.2026",
+        ortalama: 56.39,
+        stdSapma: 13.29,
+        katilan: 81,
+        ortKatilan: 59,
+        duzey: "Ortanın Üstü [ Değişti ]",
+        hasTScore: false,
+        butTarihi: "27.01.2026",
+        butKatilan: 11,
+        final: [
+          { harf: "AA", min: 78, max: 100, sayi: 5 },
+          { harf: "BA", min: 70, max: 77.99, sayi: 8 },
+          { harf: "BB", min: 61, max: 69.99, sayi: 9 },
+          { harf: "CB", min: 54, max: 60.99, sayi: 11 },
+          { harf: "CC", min: 46, max: 53.99, sayi: 13 },
+          { harf: "DC", min: 40, max: 45.99, sayi: 9 },
+          { harf: "DD", min: 25, max: 39.99, sayi: 5 },
+          { harf: "FD", min: 10, max: 24.99, sayi: 5 },
+          { harf: "FF", min: 0, max: 9.99, sayi: 16 }
+        ],
+        but: [
+          { harf: "CB", min: 54, max: 60.99, sayi: 1 },
+          { harf: "DD", min: 25, max: 39.99, sayi: 5 },
+          { harf: "FD", min: 10, max: 24.99, sayi: 4 },
+          { harf: "FF", min: 0, max: 9.99, sayi: 1 }
+        ],
+        sinavlar: [
+          { ad: "Ara Sınav", oran: "%40", giren: 76, toplam: 81, ort: 39.38 },
+          { ad: "Kısa Sınav", oran: "%20", giren: 72, toplam: 81, ort: 51.01 },
+          { ad: "Vize Mazeret", oran: "%40", giren: 1, toplam: 1, ort: 43.00 },
+          { ad: "Yarıyıl Sonu Sınavı", oran: "%40", giren: 66, toplam: 81, ort: 61.95 },
+          { ad: "Bütünleme", oran: "%40", giren: 11, toplam: 36, ort: 35.91 }
+        ]
+      },
+      {
+        dersKodu: "MEM4121",
+        dersAdi: "Malzeme Üretim Laboratuvarı",
+        fakulte: "Kimya-Metalurji - Metalurji ve Malzeme Mühendisliği",
+        kategori: "4",
+        donem: "2025-2026 Güz",
+        hoca: "Prof. Dr. Cengiz Kaya",
+        degerlendirme: "Bağıl",
+        degistirildi: true,
+        sonucTarihi: "20.01.2026",
+        ortalama: 67.03,
+        stdSapma: 7.24,
+        katilan: 45,
+        ortKatilan: 39,
+        duzey: "Çok İyi [ Değişti ]",
+        hasTScore: false,
+        butTarihi: "31.01.2026",
+        butKatilan: 3,
+        final: [
+          { harf: "AA", min: 75, max: 100, sayi: 7 },
+          { harf: "BA", min: 70, max: 74.99, sayi: 5 },
+          { harf: "BB", min: 64, max: 69.99, sayi: 19 },
+          { harf: "CB", min: 56, max: 63.99, sayi: 8 },
+          { harf: "CC", min: 48, max: 55.99, sayi: 3 },
+          { harf: "FF", min: 0, max: 9.99, sayi: 1 },
+          { harf: "F0", min: null, max: null, sayi: 2 }
+        ],
+        but: [
+          { harf: "BB", min: 64, max: 69.99, sayi: 3 }
+        ],
+        sinavlar: [
+          { ad: "Ödev", oran: "%30", giren: 42, toplam: 45, ort: 72.28 },
+          { ad: "Quiz", oran: "%30", giren: 42, toplam: 45, ort: 79.32 },
+          { ad: "Final", oran: "%40", giren: 42, toplam: 45, ort: 50.80 },
+          { ad: "Bütünleme", oran: "%40", giren: 3, toplam: 4, ort: 67.00 }
+        ]
+      },
+      {
+        dersKodu: "MEM4621",
+        dersAdi: "Metalurji Kinetiği",
+        fakulte: "Kimya-Metalurji - Metalurji ve Malzeme Mühendisliği",
+        kategori: "4",
+        donem: "2025-2026 Güz",
+        hoca: "Doç. Dr. Hale Berber",
+        degerlendirme: "Bağıl",
+        degistirildi: true,
+        sonucTarihi: "24.01.2026",
+        ortalama: 63.24,
+        stdSapma: 12.06,
+        katilan: 102,
+        ortKatilan: 84,
+        duzey: "Çok İyi [ Değişti ]",
+        hasTScore: false,
+        butTarihi: "02.02.2026",
+        butKatilan: 13,
+        final: [
+          { harf: "AA", min: 80, max: 100, sayi: 13 },
+          { harf: "BA", min: 70, max: 79.99, sayi: 15 },
+          { harf: "BB", min: 60, max: 69.99, sayi: 28 },
+          { harf: "CB", min: 55, max: 59.99, sayi: 17 },
+          { harf: "CC", min: 50, max: 54.99, sayi: 9 },
+          { harf: "DC", min: 40, max: 49.99, sayi: 11 },
+          { harf: "FD", min: 10, max: 24.99, sayi: 1 },
+          { harf: "FF", min: 0, max: 9.99, sayi: 8 }
+        ],
+        but: [
+          { harf: "BB", min: 60, max: 69.99, sayi: 5 },
+          { harf: "CB", min: 55, max: 59.99, sayi: 1 },
+          { harf: "CC", min: 50, max: 54.99, sayi: 1 },
+          { harf: "DC", min: 40, max: 49.99, sayi: 4 },
+          { harf: "FD", min: 10, max: 24.99, sayi: 1 },
+          { harf: "FF", min: 0, max: 9.99, sayi: 1 }
+        ],
+        sinavlar: [
+          { ad: "Ara Sınav", oran: "%40", giren: 95, toplam: 102, ort: 64.25 },
+          { ad: "Ödev", oran: "%20", giren: 97, toplam: 102, ort: 50.11 },
+          { ad: "Vize Mazeret", oran: "%40", giren: 3, toplam: 3, ort: 64.33 },
+          { ad: "Final", oran: "%40", giren: 94, toplam: 102, ort: 60.84 },
+          { ad: "Bütünleme", oran: "%40", giren: 13, toplam: 27, ort: 55.69 }
+        ]
+      },
+      {
+        dersKodu: "MEM4631",
+        dersAdi: "Korozyon ve Korunma",
+        fakulte: "Kimya-Metalurji - Metalurji ve Malzeme Mühendisliği",
+        kategori: "4",
+        donem: "2025-2026 Güz",
+        hoca: "Prof. Dr. Hasibe Aygül Yeprem",
+        degerlendirme: "Bağıl",
+        degistirildi: true,
+        sonucTarihi: "21.01.2026",
+        ortalama: 61.94,
+        stdSapma: 12.91,
+        katilan: 95,
+        ortKatilan: 77,
+        duzey: "İyi [ Değişti ]",
+        hasTScore: false,
+        butTarihi: "02.02.2026",
+        butKatilan: 11,
+        final: [
+          { harf: "AA", min: 83, max: 100, sayi: 5 },
+          { harf: "BA", min: 73, max: 82.99, sayi: 10 },
+          { harf: "BB", min: 64, max: 72.99, sayi: 19 },
+          { harf: "CB", min: 59, max: 63.99, sayi: 13 },
+          { harf: "CC", min: 50, max: 58.99, sayi: 21 },
+          { harf: "DC", min: 40, max: 49.99, sayi: 17 },
+          { harf: "DD", min: 25, max: 39.99, sayi: 1 },
+          { harf: "FD", min: 10, max: 24.99, sayi: 2 },
+          { harf: "FF", min: 0, max: 9.99, sayi: 6 },
+          { harf: "F0", min: null, max: null, sayi: 1 }
+        ],
+        but: [
+          { harf: "CC", min: 50, max: 58.99, sayi: 5 },
+          { harf: "DC", min: 40, max: 49.99, sayi: 4 },
+          { harf: "DD", min: 25, max: 39.99, sayi: 1 },
+          { harf: "FD", min: 10, max: 24.99, sayi: 1 }
+        ],
+        sinavlar: [
+          { ad: "Ara Sınav", oran: "%40", giren: 90, toplam: 95, ort: 61.23 },
+          { ad: "Vize Mazeret", oran: "%40", giren: 1, toplam: 2, ort: 70.00 },
+          { ad: "Kısa Sınav", oran: "%20", giren: 90, toplam: 95, ort: 44.99 },
+          { ad: "Final", oran: "%40", giren: 88, toplam: 95, ort: 58.72 },
+          { ad: "Bütünleme", oran: "%40", giren: 11, toplam: 31, ort: 62.55 }
+        ]
+      },
+      {
+        dersKodu: "MEM4861",
+        dersAdi: "Savunma Sanayi Malzemeleri",
+        fakulte: "Kimya-Metalurji - Metalurji ve Malzeme Mühendisliği",
+        kategori: "mes1",
+        donem: "2025-2026 Güz",
+        hoca: "Dr. Öğr. Üyesi Serhat Acar",
+        degerlendirme: "Bağıl",
+        degistirildi: true,
+        sonucTarihi: "20.01.2026",
+        ortalama: 49.29,
+        stdSapma: 18.44,
+        katilan: 41,
+        ortKatilan: 35,
+        duzey: "Orta [ Değişti ]",
+        hasTScore: false,
+        butTarihi: "27.01.2026",
+        butKatilan: 6,
+        final: [
+          { harf: "AA", min: 77, max: 100, sayi: 2 },
+          { harf: "BA", min: 70, max: 76.99, sayi: 5 },
+          { harf: "BB", min: 63, max: 69.99, sayi: 1 },
+          { harf: "CB", min: 55, max: 62.99, sayi: 9 },
+          { harf: "CC", min: 47, max: 54.99, sayi: 8 },
+          { harf: "DC", min: 40, max: 46.99, sayi: 5 },
+          { harf: "DD", min: 25, max: 39.99, sayi: 2 },
+          { harf: "FD", min: 10, max: 24.99, sayi: 1 },
+          { harf: "FF", min: 0, max: 9.99, sayi: 3 },
+          { harf: "F0", min: null, max: null, sayi: 4 }
+        ],
+        but: [
+          { harf: "BA", min: 70, max: 76.99, sayi: 1 },
+          { harf: "CB", min: 55, max: 62.99, sayi: 1 },
+          { harf: "CC", min: 47, max: 54.99, sayi: 1 },
+          { harf: "DD", min: 25, max: 39.99, sayi: 2 },
+          { harf: "FD", min: 10, max: 24.99, sayi: 1 }
+        ],
+        sinavlar: [
+          { ad: "Ara Sınav", oran: "%40", giren: 39, toplam: 40, ort: 48.67 },
+          { ad: "Kısa Sınav", oran: "%20", giren: 37, toplam: 40, ort: 54.49 },
+          { ad: "Vize Mazeret", oran: "%40", giren: 1, toplam: 1, ort: 24.00 },
+          { ad: "Final", oran: "%40", giren: 34, toplam: 40, ort: 48.91 },
+          { ad: "Bütünleme", oran: "%40", giren: 6, toplam: 14, ort: 45.00 }
+        ]
+      },
+      {
+        dersKodu: "MEM4911",
+        dersAdi: "Fonksiyonel Malzemeler",
+        fakulte: "Kimya-Metalurji - Metalurji ve Malzeme Mühendisliği",
+        kategori: "mes1",
+        donem: "2025-2026 Güz",
+        hoca: "Prof. Dr. Afife Binnaz Hazar",
+        degerlendirme: "Bağıl",
+        degistirildi: false,
+        sonucTarihi: "24.01.2026",
+        ortalama: 62.5,
+        stdSapma: 9.67,
+        katilan: 37,
+        ortKatilan: 16,
+        duzey: "İyi",
+        hasTScore: true,
+        butTarihi: "03.02.2026",
+        butKatilan: 12,
+        final: [
+          { harf: "AA", min: 76, max: 100, tMin: 63, tMax: 100, sayi: 1 },
+          { harf: "BA", min: 71, max: 75.99, tMin: 58, tMax: 62.99, sayi: 3 },
+          { harf: "BB", min: 66, max: 70.99, tMin: 53, tMax: 57.99, sayi: 4 },
+          { harf: "CB", min: 61, max: 65.99, tMin: 48, tMax: 52.99, sayi: 2 },
+          { harf: "CC", min: 56, max: 60.99, tMin: 43, tMax: 47.99, sayi: 12 },
+          { harf: "DC", min: 51, max: 55.99, tMin: 38, tMax: 42.99, sayi: 5 },
+          { harf: "DD", min: 47, max: 50.99, tMin: 33, tMax: 37.99, sayi: 2 },
+          { harf: "FD", min: 42, max: 46.99, tMin: 28, tMax: 32.99, sayi: 1 },
+          { harf: "FF", min: 0, max: 41.99, tMin: 0, tMax: 27.99, sayi: 4 },
+          { harf: "F0", min: 0, max: null, tMin: null, tMax: null, sayi: 2 }
+        ],
+        but: [
+          { harf: "CB", min: 61, max: 100, tMin: 48, tMax: 52.99, sayi: 1 },
+          { harf: "CC", min: 56, max: 60.99, tMin: 43, tMax: 47.99, sayi: 6 },
+          { harf: "DC", min: 51, max: 55.99, tMin: 38, tMax: 42.99, sayi: 3 },
+          { harf: "DD", min: 47, max: 50.99, tMin: 33, tMax: 37.99, sayi: 1 },
+          { harf: "FD", min: 42, max: 46.99, tMin: 28, tMax: 32.99, sayi: 1 }
+        ],
+        sinavlar: [
+          { ad: "Ara Sınav", oran: "%30", giren: 33, toplam: 36, ort: 60.52 },
+          { ad: "Kısa Sınav", oran: "%15", giren: 32, toplam: 36, ort: 55.34 },
+          { ad: "Vize Mazeret", oran: "%30", giren: 2, toplam: 2, ort: 62.00 },
+          { ad: "Ödev", oran: "%15", giren: 31, toplam: 36, ort: 70.42 },
+          { ad: "Final", oran: "%40", giren: 29, toplam: 36, ort: 41.69 },
+          { ad: "Bütünleme", oran: "%40", giren: 12, toplam: 23, ort: 41.42 }
+        ]
+      },
+
+      // ==================== YENİ EKLENEN 2025-2026 GÜZ (7 KAYIT) ====================
+      {
+        dersKodu: "MEM3941",
+        program: "tr",
+        dersAdi: "Demir-Çelik Metalurjisi",
+        fakulte: "Kimya-Metalurji - Metalurji ve Malzeme Mühendisliği",
+        kategori: "3",
+        donem: "2025-2026 Güz",
+        hoca: "Doç. Dr. Burak Birol",
+        degerlendirme: "Bağıl",
+        degistirildi: false,
+        sonucTarihi: "",
+        ortalama: null,
+        stdSapma: null,
+        katilan: 75,
+        ortKatilan: null,
+        duzey: "",
+        hasTScore: false,
+        butTarihi: "",
+        butKatilan: 0,
+        final: [
+          { harf: "AA", min: 80, max: 100, sayi: 6 },
+          { harf: "BA", min: 71, max: 79.99, sayi: 3 },
+          { harf: "BB", min: 61, max: 70.99, sayi: 13 },
+          { harf: "CB", min: 50, max: 60.99, sayi: 21 },
+          { harf: "CC", min: 45, max: 49.99, sayi: 9 },
+          { harf: "DC", min: 40, max: 44.99, sayi: 12 },
+          { harf: "DD", min: 25, max: 39.99, sayi: 1 },
+          { harf: "FD", min: 10, max: 24.99, sayi: 1 },
+          { harf: "FF", min: 0, max: 9.99, sayi: 4 },
+          { harf: "F0", min: null, max: null, sayi: 5 }
+        ],
+        but: [],
+        sinavlar: []
+      },
+      {
+        dersKodu: "MEM3941",
+        program: "tr",
+        dersAdi: "Demir-Çelik Metalurjisi",
+        fakulte: "Kimya-Metalurji - Metalurji ve Malzeme Mühendisliği",
+        kategori: "3",
+        donem: "2025-2026 Güz",
+        hoca: "Prof. Dr. Afife Binnaz Hazar",
+        degerlendirme: "Bağıl",
+        degistirildi: true,
+        sonucTarihi: "",
+        ortalama: null,
+        stdSapma: null,
+        katilan: 72,
+        ortKatilan: null,
+        duzey: "",
+        hasTScore: false,
+        butTarihi: "",
+        butKatilan: 0,
+        final: [
+          { harf: "AA", min: 85, max: 100, sayi: 0 },
+          { harf: "BA", min: 75, max: 84.99, sayi: 1 },
+          { harf: "BB", min: 65, max: 74.99, sayi: 6 },
+          { harf: "CB", min: 55, max: 64.99, sayi: 14 },
+          { harf: "CC", min: 45, max: 54.99, sayi: 21 },
+          { harf: "DC", min: 40, max: 44.99, sayi: 4 },
+          { harf: "DD", min: 25, max: 39.99, sayi: 7 },
+          { harf: "FD", min: 10, max: 24.99, sayi: 5 },
+          { harf: "FF", min: 0, max: 9.99, sayi: 7 },
+          { harf: "F0", min: null, max: null, sayi: 7 }
+        ],
+        but: [],
+        sinavlar: []
+      },
+      {
+        dersKodu: "MEM3381",
+        dersAdi: "Taşınım Olayları",
+        fakulte: "Kimya-Metalurji - Metalurji ve Malzeme Mühendisliği",
+        kategori: "3",
+        donem: "2025-2026 Güz",
+        hoca: "Prof. Dr. Metin Gençten",
+        degerlendirme: "Bağıl",
+        degistirildi: false,
+        sonucTarihi: "",
+        ortalama: null,
+        stdSapma: null,
+        katilan: 76,
+        ortKatilan: null,
+        duzey: "",
+        hasTScore: false,
+        butTarihi: "",
+        butKatilan: 0,
+        final: [
+          { harf: "AA", min: 85, max: 100, sayi: 7 },
+          { harf: "BA", min: 75, max: 84.99, sayi: 6 },
+          { harf: "BB", min: 65, max: 74.99, sayi: 12 },
+          { harf: "CB", min: 55, max: 64.99, sayi: 16 },
+          { harf: "CC", min: 45, max: 54.99, sayi: 12 },
+          { harf: "DC", min: 40, max: 44.99, sayi: 2 },
+          { harf: "DD", min: 25, max: 39.99, sayi: 3 },
+          { harf: "FD", min: 10, max: 24.99, sayi: 2 },
+          { harf: "FF", min: 0, max: 9.99, sayi: 16 }
+        ],
+        but: [],
+        sinavlar: []
+      },
+      {
+        dersKodu: "MEM2711",
+        dersAdi: "Malzeme Bilimi",
+        fakulte: "Kimya-Metalurji - Metalurji ve Malzeme Mühendisliği",
+        kategori: "2",
+        donem: "2025-2026 Güz",
+        hoca: "Prof. Dr. Sibel Dağlılar",
+        degerlendirme: "Bağıl",
+        degistirildi: true,
+        sonucTarihi: "24.01.2026",
+        ortalama: 55.28,
+        stdSapma: null,
+        katilan: 71,
+        ortKatilan: null,
+        duzey: "",
+        hasTScore: false,
+        butTarihi: "01.02.2026",
+        butKatilan: 30,
+        final: [
+          { harf: "AA", min: 70, max: 100, sayi: 3 },
+          { harf: "BA", min: 65, max: 69.99, sayi: 2 },
+          { harf: "BB", min: 60, max: 64.99, sayi: 5 },
+          { harf: "CB", min: 55, max: 59.99, sayi: 9 },
+          { harf: "CC", min: 45, max: 54.99, sayi: 13 },
+          { harf: "DC", min: 40, max: 44.99, sayi: 15 },
+          { harf: "DD", min: 25, max: 39.99, sayi: 1 },
+          { harf: "FD", min: 10, max: 24.99, sayi: 6 },
+          { harf: "FF", min: 0, max: 9.99, sayi: 13 },
+          { harf: "F0", min: null, max: null, sayi: 4 }
+        ],
+        but: [
+          { harf: "BB", min: 60, max: 64.99, sayi: 2 },
+          { harf: "CB", min: 55, max: 59.99, sayi: 2 },
+          { harf: "CC", min: 45, max: 54.99, sayi: 7 },
+          { harf: "DC", min: 40, max: 44.99, sayi: 12 },
+          { harf: "DD", min: 25, max: 39.99, sayi: 1 },
+          { harf: "FD", min: 10, max: 24.99, sayi: 6 }
+        ],
+        sinavlar: []
+      },
+      {
+        dersKodu: "MEM2921",
+        dersAdi: "Malzeme Termodinamiği",
+        fakulte: "Kimya-Metalurji - Metalurji ve Malzeme Mühendisliği",
+        kategori: "2",
+        donem: "2025-2026 Güz",
+        hoca: "Prof. Dr. Miray Çelikbilek Ersundu",
+        degerlendirme: "Bağıl",
+        degistirildi: true,
+        sonucTarihi: "",
+        ortalama: null,
+        stdSapma: null,
+        katilan: 123,
+        ortKatilan: null,
+        duzey: "",
+        hasTScore: false,
+        butTarihi: "",
+        butKatilan: 30,
+        final: [
+          { harf: "AA", min: 80, max: 100, sayi: 4 },
+          { harf: "BA", min: 72, max: 79.99, sayi: 4 },
+          { harf: "BB", min: 61, max: 71.99, sayi: 15 },
+          { harf: "CB", min: 58, max: 60.99, sayi: 4 },
+          { harf: "CC", min: 50, max: 57.99, sayi: 23 },
+          { harf: "DC", min: 40, max: 49.99, sayi: 29 },
+          { harf: "DD", min: 25, max: 39.99, sayi: 6 },
+          { harf: "FD", min: 10, max: 24.99, sayi: 9 },
+          { harf: "FF", min: 0, max: 9.99, sayi: 28 },
+          { harf: "F0", min: null, max: null, sayi: 1 }
+        ],
+        but: [
+          { harf: "BA", min: 72, max: 79.99, sayi: 2 },
+          { harf: "BB", min: 61, max: 71.99, sayi: 1 },
+          { harf: "CC", min: 50, max: 57.99, sayi: 7 },
+          { harf: "DC", min: 40, max: 49.99, sayi: 14 },
+          { harf: "DD", min: 25, max: 39.99, sayi: 1 },
+          { harf: "FD", min: 10, max: 24.99, sayi: 1 },
+          { harf: "FF", min: 0, max: 9.99, sayi: 4 }
+        ],
+        sinavlar: []
+      },
+      {
+        dersKodu: "MEM2911",
+        program: "en",
+        dersAdi: "Malzeme Statiği ve Mukavemeti",
+        fakulte: "Kimya-Metalurji - Metalurji ve Malzeme Mühendisliği (İngilizce)",
+        kategori: "2",
+        donem: "2025-2026 Güz",
+        hoca: "Prof. Dr. Oğuz Kaan Özdemir",
+        subeNotu: "2021 İngilizce Müfredatı",
+        degerlendirme: "Bağıl",
+        degistirildi: false,
+        sonucTarihi: "",
+        ortalama: null,
+        stdSapma: null,
+        katilan: 110,
+        ortKatilan: null,
+        duzey: "",
+        hasTScore: false,
+        butTarihi: "",
+        butKatilan: 0,
+        final: [
+          { harf: "AA", min: 81, max: 100, sayi: 13 },
+          { harf: "BA", min: 75, max: 80.99, sayi: 12 },
+          { harf: "BB", min: 70, max: 74.99, sayi: 9 },
+          { harf: "CB", min: 60, max: 69.99, sayi: 26 },
+          { harf: "CC", min: 50, max: 59.99, sayi: 10 },
+          { harf: "DC", min: 40, max: 49.99, sayi: 1 },
+          { harf: "DD", min: 25, max: 39.99, sayi: 4 },
+          { harf: "FD", min: 10, max: 24.99, sayi: 14 },
+          { harf: "FF", min: 0, max: 9.99, sayi: 20 },
+          { harf: "F0", min: null, max: null, sayi: 1 }
+        ],
+        but: [],
+        sinavlar: []
+      },
+      {
+        dersKodu: "MEM2091",
+        altKod: "MSE2091",
+        program: "en",
+        dersAdi: "Kütle ve Enerji Denklikleri (Mass and Energy Balance)",
+        fakulte: "Kimya-Metalurji - Metalurji ve Malzeme Mühendisliği (İngilizce)",
+        kategori: "2",
+        donem: "2025-2026 Güz",
+        hoca: "Doç. Dr. Suna Avcıoğlu",
+        degerlendirme: "Bağıl",
+        degistirildi: true,
+        sonucTarihi: "",
+        ortalama: null,
+        stdSapma: null,
+        katilan: 66,
+        ortKatilan: null,
+        duzey: "",
+        hasTScore: false,
+        butTarihi: "",
+        butKatilan: 0,
+        final: [
+          { harf: "AA", min: null, max: null, sayi: 0 },
+          { harf: "BA", min: null, max: null, sayi: 0 },
+          { harf: "BB", min: 65, max: 74.99, sayi: 8 },
+          { harf: "CB", min: 55, max: 64.99, sayi: 9 },
+          { harf: "CC", min: 45, max: 54.99, sayi: 11 },
+          { harf: "DC", min: 40, max: 44.99, sayi: 4 },
+          { harf: "DD", min: 25, max: 39.99, sayi: 2 },
+          { harf: "FD", min: 10, max: 24.99, sayi: 6 },
+          { harf: "FF", min: 0, max: 9.99, sayi: 20 },
+          { harf: "F0", min: null, max: null, sayi: 6 }
+        ],
+        but: [],
+        sinavlar: []
+      }
+    ];
+
+    /* =========================================================================
+       UYGULAMA DURUMU (STATE)
+       ========================================================================= */
+    let records = [];
+    const activeTabs = {}; // cardKey -> 'final' | 'but' | 'sinavlar'
+    let activeCategory = "all";
+    let activeSubSem = "";
+    let activeProgram = "all"; // 'all' | 'tr' | 'en'
+    let isAdminMode = false;
+    let studentShowMissing = false;
+    let liveSheetStatus = CONFIG.GOOGLE_SHEET_CSV_URL ? "loading" : "disabled"; // 'disabled' | 'loading' | 'loaded' | 'error'
+
+    function updateSheetStatusUi(detailText = "") {
+      const note = document.getElementById("sheetStatusNote");
+      if (!note) return;
+      if (!CONFIG.GOOGLE_SHEET_CSV_URL) {
+        note.className = "sheet-status-note";
+        note.textContent = "";
+        return;
+      }
+      if (liveSheetStatus === "loaded") {
+        note.className = "sheet-status-note visible ok";
+        note.textContent = `✓ Canlı Google E-Tablo aktif (${records.length} kayıt). Yeni veri ekleyip TSV Kopyala ile güvenle güncelleyebilirsin.`;
+      } else if (liveSheetStatus === "loading") {
+        note.className = "sheet-status-note visible warn";
+        note.textContent = "⏳ Canlı Google E-Tablo yükleniyor... TSV Kopyala kullanmadan önce yüklenmesini bekle.";
+      } else if (liveSheetStatus === "error") {
+        note.className = "sheet-status-note visible err";
+        note.textContent = `⚠ Canlı Google E-Tablo yüklenemedi${detailText ? " (" + detailText + ")" : ""}. Tablodaki verilerin silinmemesi için TSV Kopyala kilitlendi.`;
+      }
+    }
+
+    function detectInitialAdminMode() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        return params.get("admin") === "1" || (params.has("admin") && params.get("admin") !== "0");
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function setAdminMode(enabled, notify = false) {
+      isAdminMode = Boolean(enabled);
+      document.body.classList.toggle("admin-mode", isAdminMode);
+      const footerBtn = document.getElementById("toggleAdminFooterBtn");
+      if (footerBtn) {
+        footerBtn.textContent = isAdminMode ? "Yönetici Modunu Kapat" : "Yönetici Modu";
+      }
+      if (!isAdminMode) {
+        document.getElementById("viewModeSelect").value = "available";
+      }
+      renderCategoryTabs();
+      render();
+      if (notify) {
+        showToast(isAdminMode ? "Yönetici modu açıldı." : "Öğrenci görünümüne geçildi.");
+      }
+    }
+
+    function loadInitialRecords() {
+      const base = DEFAULT_DATA.map((d) => normalizeRecord(d));
+      try {
+        const saved = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) || "[]");
+        if (Array.isArray(saved) && saved.length) {
+          for (const rawItem of saved) {
+            const item = normalizeRecord(rawItem);
+            const idx = base.findIndex((r) =>
+              canonicalCode(r.dersKodu) === canonicalCode(item.dersKodu) &&
+              r.donem === item.donem &&
+              hocaKey(r.hoca) === hocaKey(item.hoca) &&
+              deriveProgram(r) === item.program
+            );
+            if (idx !== -1) base[idx] = item;
+            else base.push(item);
+          }
+        }
+      } catch (e) {}
+      records = harmonizeInstructors(base);
+    }
+
+    function saveCustomRecord(item) {
+      try {
+        const normalized = normalizeRecord(item);
+        const saved = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) || "[]");
+        const idx = saved.findIndex((r) =>
+          canonicalCode(r.dersKodu) === canonicalCode(normalized.dersKodu) &&
+          r.donem === normalized.donem &&
+          hocaKey(r.hoca) === hocaKey(normalized.hoca) &&
+          deriveProgram(r) === normalized.program
+        );
+        if (idx !== -1) saved[idx] = normalized;
+        else saved.push(normalized);
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(saved));
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       YARDIMCI FONKSİYONLAR
+       ========================================================================= */
+    const LEGACY_CODE_MAP = {
+      MEM2922: "MEM3222",
+      MEM2952: "MEM3232"
+    };
+
+    function normalizeTr(str) {
+      return String(str || "")
+        .replace(/İ/g, "i")
+        .replace(/I/g, "i")
+        .toLocaleLowerCase("tr-TR")
+        .replace(/ı/g, "i")
+        .replace(/ş/g, "s")
+        .replace(/ğ/g, "g")
+        .replace(/ü/g, "u")
+        .replace(/ö/g, "o")
+        .replace(/ç/g, "c")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function fmtNum(val) {
+      if (val === null || val === undefined || val === "" || Number.isNaN(Number(val))) return "—";
+      const n = Number(val);
+      return Number.isInteger(n) ? String(n) : n.toFixed(2).replace(".", ",");
+    }
+
+    function canonicalCode(dersKodu) {
+      const code = String(dersKodu || "").toUpperCase().trim();
+      if (LEGACY_CODE_MAP[code]) return LEGACY_CODE_MAP[code];
+      if (code.startsWith("MSE")) {
+        const memEq = "MEM" + code.slice(3);
+        if (CURRICULUM[memEq]) return memEq;
+      }
+      return code;
+    }
+
+    function deriveCategory(dersKodu) {
+      const code = canonicalCode(dersKodu);
+      if (CURRICULUM[code]) return CURRICULUM[code].cat;
+      return "uss";
+    }
+
+    function deriveProgram(rec) {
+      const cat = deriveCategory(rec?.dersKodu);
+      if (cat === "uss") return "uss";
+      const explicit = String(rec?.program || "").toLowerCase().trim();
+      if (explicit === "tr" || explicit === "en") return explicit;
+      const code = String(rec?.dersKodu || "").toUpperCase().trim();
+      const alt = String(rec?.altKod || "").toUpperCase().trim();
+      const info = `${rec?.fakulte || ""} ${rec?.subeNotu || ""}`;
+      if (code.startsWith("MSE") || alt.startsWith("MSE") || /ingilizce|english/i.test(info)) {
+        return "en";
+      }
+      return "tr";
+    }
+
+    function formatInstructorName(raw) {
+      let s = String(raw || "").replace(/\s+/g, " ").trim();
+      if (!s || s === "-") return s || "-";
+
+      const titleRules = [
+        [/^prof\.?\s*dr\.\s*/i, "Prof. Dr. "],
+        [/^prof\.?\s+dr\s+/i, "Prof. Dr. "],
+        [/^doç\.?\s*dr\.\s*/i, "Doç. Dr. "],
+        [/^doç\.?\s+dr\s+/i, "Doç. Dr. "],
+        [/^doç\.\s*/i, "Doç. Dr. "],
+        [/^dr\.?\s*öğretim\s+üyesi\s+/i, "Dr. Öğr. Üyesi "],
+        [/^dr\.?\s*öğr\.?\s*üyesi\s+/i, "Dr. Öğr. Üyesi "],
+        [/^öğr\.?\s*gör\.?\s*dr\.\s*/i, "Öğr. Gör. Dr. "],
+        [/^öğr\.?\s*gör\.?\s*dr\s+/i, "Öğr. Gör. Dr. "],
+        [/^öğr\.?\s*gör\.\s*/i, "Öğr. Gör. "],
+        [/^öğr\.?\s*gör\s+/i, "Öğr. Gör. "],
+        [/^arş\.?\s*gör\.?\s*dr\.\s*/i, "Arş. Gör. Dr. "],
+        [/^arş\.?\s*gör\.?\s*dr\s+/i, "Arş. Gör. Dr. "],
+        [/^arş\.?\s*gör\.\s*/i, "Arş. Gör. "],
+        [/^arş\.?\s*gör\s+/i, "Arş. Gör. "],
+        [/^dr\.\s*/i, "Dr. "]
+      ];
+
+      let title = "";
+      for (const [re, canon] of titleRules) {
+        if (re.test(s)) {
+          title = canon;
+          s = s.replace(re, "").trim();
+          break;
+        }
+      }
+
+      const formattedName = s
+        .split(" ")
+        .filter(Boolean)
+        .map((w) =>
+          w
+            .split("-")
+            .map((part) => {
+              const lower = part.toLocaleLowerCase("tr-TR");
+              return lower.charAt(0).toLocaleUpperCase("tr-TR") + lower.slice(1);
+            })
+            .join("-")
+        )
+        .join(" ");
+
+      return (title + formattedName).trim();
+    }
+
+    function hocaKey(ad) {
+      const stripped = formatInstructorName(ad).replace(
+        /^(Prof\.\s*Dr\.|Doç\.\s*Dr\.|Dr\.\s*Öğr\.\s*Üyesi|Öğr\.\s*Gör\.\s*Dr\.|Öğr\.\s*Gör\.|Arş\.\s*Gör\.\s*Dr\.|Arş\.\s*Gör\.|Dr\.)\s*/i,
+        ""
+      );
+      return normalizeTr(stripped).replace(/[^a-z0-9]/g, "");
+    }
+
+    function titleRank(name) {
+      const s = String(name || "");
+      if (/^Prof\.\s*Dr\./i.test(s)) return 6;
+      if (/^Doç\.\s*Dr\./i.test(s)) return 5;
+      if (/^Dr\.\s*Öğr\.\s*Üyesi/i.test(s)) return 4;
+      if (/^Öğr\.\s*Gör\.\s*Dr\./i.test(s)) return 3;
+      if (/^Arş\.\s*Gör\.\s*Dr\./i.test(s)) return 2;
+      if (/^(Öğr\.\s*Gör\.|Arş\.\s*Gör\.|Dr\.)/i.test(s)) return 1;
+      return 0;
+    }
+
+    function normalizeRecord(rec) {
+      const rawCode = String(rec?.dersKodu || "").toUpperCase().trim();
+      const cCode = canonicalCode(rawCode);
+      const altKod = String(rec?.altKod || "").toUpperCase().trim() || (cCode !== rawCode ? rawCode : "");
+      const normalized = {
+        ...rec,
+        dersKodu: cCode,
+        altKod,
+        kategori: deriveCategory(cCode),
+        hoca: formatInstructorName(rec?.hoca)
+      };
+      normalized.program = deriveProgram(normalized);
+      return normalized;
+    }
+
+    function harmonizeInstructors(list) {
+      const bestByKey = new Map();
+      for (const r of list) {
+        const key = hocaKey(r.hoca);
+        if (!key) continue;
+        const prev = bestByKey.get(key);
+        if (!prev || titleRank(r.hoca) > titleRank(prev)) {
+          bestByKey.set(key, r.hoca);
+        }
+      }
+      for (const r of list) {
+        const key = hocaKey(r.hoca);
+        if (key && titleRank(r.hoca) === 0 && bestByKey.has(key)) {
+          r.hoca = bestByKey.get(key);
+        }
+      }
+      return list;
+    }
+
+    function programBadgeInfo(rec) {
+      const prog = deriveProgram(rec);
+      if (prog === "en") {
+        return {
+          text: rec.altKod ? `%100 İNG · ${rec.altKod}` : "%100 İNG · MSE",
+          cls: "prog-en"
+        };
+      }
+      if (prog === "uss") {
+        return { text: "Ortak / ÜSS", cls: "prog-uss" };
+      }
+      return { text: "%30 İNG · MEM", cls: "prog-tr" };
+    }
+
+    function updateProgramTabs() {
+      const trCount = records.filter((r) => deriveProgram(r) === "tr").length;
+      const enCount = records.filter((r) => deriveProgram(r) === "en").length;
+      document.getElementById("progCountAll").textContent = String(records.length);
+      document.getElementById("progCountTr").textContent = String(trCount);
+      document.getElementById("progCountEn").textContent = String(enCount);
+      document.querySelectorAll("#programTabs .prog-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.prog === activeProgram);
+      });
+    }
+
+    function getCourseMeta(dersKodu) {
+      const code = canonicalCode(dersKodu);
+      if (CURRICULUM[code]) return CURRICULUM[code];
+      return { ad: "", cat: "uss", yariyil: "", akts: null };
+    }
+
+    function categoryLabel(cat, yariyil = "") {
+      const map = {
+        "1": "1. Sınıf",
+        "2": "2. Sınıf",
+        "3": "3. Sınıf",
+        "4": "4. Sınıf",
+        mes1: "MES 1",
+        mes2: "MES 2",
+        mes3: "MES 3",
+        mes4: "MES 4",
+        uss: "ÜSS / Diğer"
+      };
+      const base = map[cat] || "Diğer";
+      return (yariyil && ["1", "2", "3", "4"].includes(cat)) ? `${base} • ${yariyil}` : base;
+    }
+
+    function getAvailableCodeSet(progFilter = "all") {
+      return new Set(
+        records
+          .filter((r) => progFilter === "all" || deriveProgram(r) === progFilter)
+          .map((r) => canonicalCode(r.dersKodu))
+      );
+    }
+
+    function getCategoryStats(catId, subSem = "", progFilter = activeProgram) {
+      const available = getAvailableCodeSet(progFilter);
+      const otherProg = progFilter === "tr" ? "en" : (progFilter === "en" ? "tr" : null);
+      const otherAvailable = otherProg ? getAvailableCodeSet(otherProg) : new Set();
+
+      if (catId === "uss") {
+        if (progFilter !== "all") return { have: 0, total: 0, missing: [] };
+        const ussCount = [...available].filter((c) => !CURRICULUM[c]).length;
+        return { have: ussCount, total: ussCount, missing: [] };
+      }
+
+      const entries = Object.entries(CURRICULUM).filter(([_, meta]) => {
+        if (catId !== "all" && meta.cat !== catId) return false;
+        if (subSem && ["1", "2", "3", "4"].includes(catId) && meta.yariyil !== subSem) return false;
+        return true;
+      });
+
+      const missing = [];
+      let have = 0;
+      for (const [code, meta] of entries) {
+        if (available.has(code)) have++;
+        else {
+          missing.push({
+            dersKodu: code,
+            ...meta,
+            hasOtherProgram: otherProg ? otherAvailable.has(code) : false,
+            otherProgramLabel: otherProg === "en" ? "%100 İNG ✓ · %30 İNG eksik" : "%30 İNG ✓ · %100 İNG eksik"
+          });
+        }
+      }
+      missing.sort((a, b) => a.dersKodu.localeCompare(b.dersKodu, "tr"));
+
+      if (catId === "all") {
+        const ussCount = progFilter === "all" ? [...available].filter((c) => !CURRICULUM[c]).length : 0;
+        return { have: have + ussCount, total: entries.length + ussCount, missing };
+      }
+      return { have, total: entries.length, missing };
+    }
+
+    function renderCategoryTabs() {
+      const wrap = document.getElementById("categoryTabs");
+      wrap.innerHTML = CATEGORIES.map((c) => {
+        const st = getCategoryStats(c.id, "", activeProgram);
+        const badgeText = isAdminMode
+          ? (c.id === "uss" ? `${st.have}` : `${st.have}/${st.total}`)
+          : `${st.have}`;
+        return `
+          <button type="button" class="cat-pill ${activeCategory === c.id ? "active" : ""}" data-cat="${c.id}">
+            <span>${escapeHtml(c.label)}</span>
+            <span class="cat-count">${badgeText}</span>
+          </button>
+        `;
+      }).join("");
+
+      wrap.querySelectorAll(".cat-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          studentShowMissing = false;
+          if (!["1", "2", "3", "4"].includes(activeCategory)) activeSubSem = "";
+          renderCategoryTabs();
+          render();
+        });
+      });
+    }
+
+    function updateSubSemAndProgress() {
+      const isClassCat = ["1", "2", "3", "4"].includes(activeCategory);
+      const subRow = document.getElementById("subSemRow");
+      subRow.classList.toggle("visible", isClassCat);
+      document.querySelectorAll("#semSubFilter .sem-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.sem === activeSubSem);
+      });
+
+      const catObj = CATEGORIES.find((c) => c.id === activeCategory) || CATEGORIES[0];
+      const st = getCategoryStats(activeCategory, isClassCat ? activeSubSem : "", activeProgram);
+      const semSuffix = isClassCat && activeSubSem ? ` (${activeSubSem})` : "";
+      const progSuffix = activeProgram === "tr" ? " · %30 İNG" : (activeProgram === "en" ? " · %100 İNG" : "");
+
+      if (isClassCat) {
+        document.getElementById("subSemHint").textContent = `${catObj.label}${semSuffix}${progSuffix} • ${st.have} kayıtlı ders`;
+      }
+
+      if (isAdminMode) {
+        const pct = st.total > 0 ? Math.round((st.have / st.total) * 100) : 0;
+        document.getElementById("progressText").textContent =
+          activeCategory === "uss"
+            ? `ÜSS / Diğer: ${st.have} ders kayıtlı`
+            : `${catObj.label}${semSuffix}${progSuffix} Doluluk: ${st.have} / ${st.total} ders`;
+        document.getElementById("progressPct").textContent = activeCategory === "uss" ? "—" : `%${pct}`;
+        document.getElementById("progressFill").style.width = `${activeCategory === "uss" ? 100 : pct}%`;
+
+        const wpBtn = document.getElementById("copyWpMissingBtn");
+        wpBtn.style.display = st.missing.length > 0 ? "inline-flex" : "none";
+        wpBtn.textContent = `Eksikleri Kopyala (WP • ${st.missing.length})`;
+      }
+    }
+
+    function copyMissingForWp() {
+      const isClassCat = ["1", "2", "3", "4"].includes(activeCategory);
+      const st = getCategoryStats(activeCategory, isClassCat ? activeSubSem : "", activeProgram);
+      if (!st.missing.length) {
+        return showToast("Bu kategoride eksik ders bulunmuyor!");
+      }
+      const catObj = CATEGORIES.find((c) => c.id === activeCategory) || CATEGORIES[0];
+      const semSuffix = isClassCat && activeSubSem ? ` - ${activeSubSem}` : "";
+      const progSuffix = activeProgram === "tr" ? " · %30 İNG" : (activeProgram === "en" ? " · %100 İNG" : "");
+      const header = `📌 *YTÜ Yardımlaşma MMM — Harf Notu Arşivi Eksik Dersler (${catObj.label}${semSuffix}${progSuffix})*\nElinde bu derslerin OBS Sınav İstatistikleri olan varsa paylaşabilir mi?\n`;
+      const lines = st.missing.map((m) => `• ${m.dersKodu} - ${m.ad}`);
+      const ok = copyToClipboard(header + "\n" + lines.join("\n"));
+      showToast(ok ? `${st.missing.length} eksik ders WhatsApp formatında kopyalandı!` : "Kopyalama başarısız.", !ok);
+    }
+
+    function showToast(msg, isError = false) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.className = "toast show" + (isError ? " error" : "");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    function copyToClipboard(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    function gradeStyle(harf) {
+      const primary = String(harf || "").split("/")[0].replace(/\+$/, "").trim();
+      if (primary === "AA" || primary === "BA") return { badge: "g-emerald", bar: "bar-emerald" };
+      if (primary === "BB" || primary === "CB") return { badge: "g-blue", bar: "bar-blue" };
+      if (primary === "CC" || primary === "DC") return { badge: "g-amber", bar: "bar-amber" };
+      if (primary === "DD") return { badge: "g-orange", bar: "bar-orange" };
+      if (primary === "F0") return { badge: "g-slate", bar: "bar-slate" };
+      return { badge: "g-rose", bar: "bar-rose" };
+    }
+
+    function levelBadgeClass(duzey) {
+      const d = normalizeTr(duzey);
+      if (d.includes("mukemmel") || d.includes("cok iyi")) return "lvl-green";
+      if (d.includes("iyi") || d.includes("ust")) return "lvl-blue";
+      if (d.includes("orta")) return "lvl-orange";
+      return "lvl-red";
+    }
+
+    function isManualRecord(rec) {
+      return normalizeTr(rec.degerlendirme).includes("manuel");
+    }
+
+    function getAaMin(rec) {
+      if (isManualRecord(rec)) return null;
+      const aa = (rec.final || []).find((r) => r.harf === "AA" && r.min !== null && r.min !== undefined);
+      return aa ? Number(aa.min) : null;
+    }
+
+    function termSortScore(donem) {
+      const m = String(donem || "").match(/(\d{4})\s*-\s*(\d{4})\s*(Güz|Bahar|Yaz)?/i);
+      if (!m) return 0;
+      const y = parseInt(m[1], 10) * 10;
+      const s = normalizeTr(m[3] || "");
+      if (s.includes("yaz")) return y + 3;
+      if (s.includes("bahar")) return y + 2;
+      return y + 1;
+    }
+
+    function simulateGrade(rec, score) {
+      if (score === null || Number.isNaN(score)) return null;
+      if (isManualRecord(rec)) return "MANUEL";
+
+      const sourceList = (rec.final && rec.final.length) ? rec.final : (rec.but || []);
+      if (!sourceList.length) return null;
+
+      const ranged = sourceList.filter(
+        (r) => r.harf !== "F0" && r.min !== null && r.min !== undefined && r.max !== null && r.max !== undefined
+      );
+      if (!ranged.length) return null;
+
+      const exact = ranged.find((r) => score >= Number(r.min) && score <= Number(r.max) + 0.009);
+      if (exact) return exact.harf;
+
+      const sorted = [...ranged].sort((a, b) => Number(b.min) - Number(a.min));
+      const top = sorted[0];
+      const bottom = sorted[sorted.length - 1];
+
+      if (score > Number(top.max)) {
+        const topIdx = GRADE_ORDER.indexOf(top.harf);
+        if (topIdx <= 0) return top.harf;
+        const higherLetters = GRADE_ORDER.slice(0, topIdx);
+        return higherLetters.length <= 2 ? higherLetters.join("/") : `${top.harf}+`;
+      }
+
+      for (let i = 0; i < sorted.length - 1; i++) {
+        const upper = sorted[i];
+        const lower = sorted[i + 1];
+        if (score < Number(upper.min) && score > Number(lower.max)) {
+          const uIdx = GRADE_ORDER.indexOf(upper.harf);
+          const lIdx = GRADE_ORDER.indexOf(lower.harf);
+          if (uIdx !== -1 && lIdx !== -1 && lIdx - uIdx > 1) {
+            const between = GRADE_ORDER.slice(uIdx + 1, lIdx).filter((h) => h !== "F0");
+            if (between.length === 1) return between[0];
+            if (between.length > 1) return `${between[0]}/${between[between.length - 1]}`;
+          }
+          return lower.harf;
+        }
+      }
+
+      if (score < Number(bottom.min)) return "FF";
+      return bottom.harf;
+    }
+
+    /* =========================================================================
+       FİLTRE DOLDURMA & EKRANA BASMA
+       ========================================================================= */
+    function populateFilters() {
+      const termSel = document.getElementById("termFilter");
+      const instSel = document.getElementById("instructorFilter");
+      const prevTerm = termSel.value;
+      const prevInst = instSel.value;
+
+      const terms = [...new Set(records.map((r) => r.donem).filter(Boolean))]
+        .sort((a, b) => termSortScore(b) - termSortScore(a));
+
+      // Aynı öğretim üyesini farklı unvan/yazım farklarına rağmen tek satırda topla
+      const instMap = new Map();
+      for (const r of records) {
+        if (!r.hoca || r.hoca === "-") continue;
+        const key = hocaKey(r.hoca);
+        if (!key) continue;
+        const prev = instMap.get(key);
+        if (!prev || titleRank(r.hoca) > titleRank(prev)) {
+          instMap.set(key, r.hoca);
+        }
+      }
+      const instEntries = [...instMap.entries()]
+        .sort((a, b) => a[1].localeCompare(b[1], "tr"));
+
+      termSel.innerHTML = '<option value="">Tüm Dönemler</option>' +
+        terms.map((t) => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join("");
+      instSel.innerHTML = '<option value="">Tüm Hocalar</option>' +
+        instEntries.map(([key, label]) => `<option value="${escapeHtml(key)}">${escapeHtml(label)}</option>`).join("");
+
+      if (terms.includes(prevTerm)) termSel.value = prevTerm;
+      if (instMap.has(prevInst)) instSel.value = prevInst;
+
+      const uniqueCourses = new Set(records.map((r) => canonicalCode(r.dersKodu))).size;
+      document.getElementById("headerCounter").textContent = `${uniqueCourses} ders • ${records.length} kayıt`;
+      updateProgramTabs();
+    }
+
+    function getSimScore() {
+      const raw = document.getElementById("simInput").value.trim();
+      if (raw === "") return null;
+      const n = parseFloat(raw.replace(",", "."));
+      if (Number.isNaN(n) || n < 0 || n > 100) return null;
+      return n;
+    }
+
+    function render() {
+      const q = normalizeTr(document.getElementById("searchInput").value);
+      const viewMode = isAdminMode ? document.getElementById("viewModeSelect").value : "available";
+      const termF = document.getElementById("termFilter").value;
+      const instF = document.getElementById("instructorFilter").value;
+      const sortBy = document.getElementById("sortSelect").value;
+      const simScore = getSimScore();
+      const isClassCat = ["1", "2", "3", "4"].includes(activeCategory);
+
+      updateSubSemAndProgress();
+
+      document.getElementById("clearSearchBtn").classList.toggle("visible", !!q);
+      document.getElementById("clearSimBtn").classList.toggle("visible", simScore !== null);
+      document.getElementById("simActiveTag").style.display = simScore !== null ? "inline-flex" : "none";
+
+      const hasDrawerFilter = Boolean(termF || instF || sortBy !== "code" || (isAdminMode && viewMode !== "available"));
+      document.getElementById("toggleFiltersBtn").classList.toggle("has-active", hasDrawerFilter);
+
+      const hasFilter = Boolean(
+        q || hasDrawerFilter || simScore !== null || activeCategory !== "all" || activeSubSem !== "" || activeProgram !== "all"
+      );
+      document.getElementById("resetFiltersBtn").classList.toggle("visible", hasFilter);
+
+      updateProgramTabs();
+
+      // %100 İNGİLİZCE SEÇİLİYKEN BİLGİLENDİRME NOTU
+      const noticeEl = document.getElementById("programNotice");
+      if (activeProgram === "en") {
+        const enCount = records.filter((r) => deriveProgram(r) === "en").length;
+        noticeEl.innerHTML = `Şu an <strong>%100 İNG (MSE)</strong> programına ait <strong>${enCount} kayıt</strong> bulunuyor. Elinde MSE kodlu veya İngilizce şube OBS sınav istatistiği varsa <strong>YTÜ Yardımlaşma MMM</strong> grubunda paylaşarak İngilizce gruba da destek olabilirsin.`;
+        noticeEl.classList.add("visible");
+      } else {
+        noticeEl.classList.remove("visible");
+      }
+
+      const matchesCommonFilters = (rec) => {
+        const meta = getCourseMeta(rec.dersKodu);
+        const cat = meta.cat;
+        if (activeCategory !== "all" && cat !== activeCategory) return false;
+        if (isClassCat && activeSubSem && meta.yariyil !== activeSubSem) return false;
+        if (termF && rec.donem !== termF) return false;
+        if (instF && hocaKey(rec.hoca) !== instF) return false;
+        if (q) {
+          const progText = deriveProgram(rec) === "en" ? "%100 ingilizce mse" : (deriveProgram(rec) === "tr" ? "%30 ingilizce turkce mem" : "ortak uss");
+          const hay = normalizeTr(`${rec.dersKodu} ${rec.altKod || ""} ${rec.dersAdi} ${rec.hoca} ${rec.subeNotu || ""} ${rec.donem} ${rec.fakulte || ""} ${progText}`);
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      };
+
+      const filtered = viewMode === "missing" ? [] : records.filter((rec) => {
+        if (!matchesCommonFilters(rec)) return false;
+        if (activeProgram !== "all" && deriveProgram(rec) !== activeProgram) return false;
+        return true;
+      });
+
+      const groupsMap = new Map();
+      filtered.forEach((rec) => {
+        const cCode = canonicalCode(rec.dersKodu);
+        if (!groupsMap.has(cCode)) {
+          const meta = getCourseMeta(cCode);
+          groupsMap.set(cCode, {
+            dersKodu: cCode,
+            altCodes: new Set(),
+            dersAdi: meta.ad || rec.dersAdi,
+            kategori: meta.cat,
+            yariyil: meta.yariyil,
+            akts: meta.akts,
+            items: []
+          });
+        }
+        const grp = groupsMap.get(cCode);
+        if (rec.altKod && rec.altKod !== cCode) grp.altCodes.add(rec.altKod);
+        grp.items.push(rec);
+      });
+
+      const groups = Array.from(groupsMap.values());
+      groups.forEach((g) => {
+        g.items.sort((a, b) =>
+          (termSortScore(b.donem) - termSortScore(a.donem)) ||
+          String(a.hoca || "").localeCompare(String(b.hoca || ""), "tr")
+        );
+      });
+
+      groups.sort((a, b) => {
+        const repA = a.items[0];
+        const repB = b.items[0];
+        if (sortBy === "avgDesc") {
+          const vA = repA.ortalama !== null && repA.ortalama !== undefined ? Number(repA.ortalama) : -1;
+          const vB = repB.ortalama !== null && repB.ortalama !== undefined ? Number(repB.ortalama) : -1;
+          return vB - vA;
+        }
+        if (sortBy === "avgAsc") {
+          const vA = repA.ortalama !== null && repA.ortalama !== undefined ? Number(repA.ortalama) : 9999;
+          const vB = repB.ortalama !== null && repB.ortalama !== undefined ? Number(repB.ortalama) : 9999;
+          return vA - vB;
+        }
+        if (sortBy === "aaAsc") {
+          const aaA = getAaMin(repA) ?? 9999;
+          const aaB = getAaMin(repB) ?? 9999;
+          return aaA - aaB;
+        }
+        return a.dersKodu.localeCompare(b.dersKodu, "tr");
+      });
+
+      // Kategori/arama eşleşen eksik dersler
+      const st = getCategoryStats(activeCategory, isClassCat ? activeSubSem : "", activeProgram);
+      const matchingMissing = (termF || instF) ? [] : st.missing.filter((m) => {
+        if (!q) return true;
+        return normalizeTr(`${m.dersKodu} ${m.ad} ${categoryLabel(m.cat, m.yariyil)}`).includes(q);
+      });
+
+      // Seçili programda sonuç yoksa ama diğer programda eşleşen kayıt varsa akıllı yönlendirme
+      const otherProgramMatches = (activeProgram !== "all" && viewMode !== "missing" && groups.length === 0)
+        ? records.filter((rec) => matchesCommonFilters(rec) && deriveProgram(rec) !== activeProgram)
+        : [];
+      const otherUniqueCourses = new Set(otherProgramMatches.map((r) => canonicalCode(r.dersKodu))).size;
+      const showProgramFallback = otherUniqueCourses > 0;
+
+      // Eksik derslerin ne zaman gösterileceğini belirle
+      let showMissingSection = false;
+      let showMissingTeaser = false;
+      if (isAdminMode) {
+        showMissingSection = (viewMode === "all" || viewMode === "missing") && matchingMissing.length > 0;
+      } else {
+        if (matchingMissing.length > 0) {
+          if (showProgramFallback && !studentShowMissing) {
+            showMissingTeaser = true;
+          } else if (groups.length === 0 || q || studentShowMissing) {
+            showMissingSection = true;
+          } else {
+            showMissingTeaser = true;
+          }
+        }
+      }
+
+      // Özet şeridi
+      document.getElementById("countSummary").textContent =
+        viewMode === "missing"
+          ? `${matchingMissing.length} eksik ders`
+          : `${groups.length} ders (${filtered.length} kayıt)`;
+
+      const termBadge = document.getElementById("activeTermBadge");
+      const activeTags = [];
+      if (activeProgram === "tr") activeTags.push("%30 İNG");
+      if (activeProgram === "en") activeTags.push("%100 İNG");
+      if (termF) activeTags.push(termF);
+      if (activeTags.length) {
+        termBadge.textContent = activeTags.join(" • ");
+        termBadge.style.display = "inline-flex";
+      } else {
+        termBadge.style.display = "none";
+      }
+
+      const simPill = document.getElementById("activeSimPill");
+      if (simScore !== null) {
+        simPill.textContent = `HBN Simülatörü: ${fmtNum(simScore)}`;
+        simPill.style.display = "inline-flex";
+      } else {
+        simPill.style.display = "none";
+      }
+
+      const listEl = document.getElementById("coursesList");
+      const fallbackEl = document.getElementById("programFallback");
+      const teaserEl = document.getElementById("missingTeaser");
+      const missingSec = document.getElementById("missingCoursesSection");
+      const missingGrid = document.getElementById("missingGrid");
+      const emptyEl = document.getElementById("emptyState");
+
+      if (showProgramFallback) {
+        const selectedLabel = activeProgram === "en" ? "%100 İNG (MSE)" : "%30 İNG (MEM)";
+        const otherLabel = activeProgram === "en" ? "%30 İNG (MEM)" : "%100 İNG (MSE)";
+        document.getElementById("programFallbackTitle").textContent =
+          `${selectedLabel} için bu filtrede henüz kayıt yok`;
+        document.getElementById("programFallbackDesc").innerHTML =
+          `Ancak <strong>${otherLabel}</strong> programında eşleşen <strong>${otherUniqueCourses} ders</strong> bulunuyor. Fikir edinmek için tüm programları birlikte görüntüleyebilirsin.`;
+        fallbackEl.classList.add("visible");
+      } else {
+        fallbackEl.classList.remove("visible");
+      }
+
+      if (!groups.length && !showMissingSection && !showProgramFallback) {
+        listEl.innerHTML = "";
+        teaserEl.classList.remove("visible");
+        missingSec.classList.remove("visible");
+        emptyEl.classList.add("visible");
+        return;
+      }
+      emptyEl.classList.remove("visible");
+
+      listEl.innerHTML = groups.map((g) => {
+        const cardsHtml = g.items.map((rec) => renderCard(rec, simScore)).join("");
+        const altBadges = [...g.altCodes]
+          .map((ac) => `<span class="code-badge code-badge-en">${escapeHtml(ac)}</span>`)
+          .join("");
+        return `
+          <section class="course-group">
+            <div class="group-header">
+              <div class="group-title-wrap">
+                <span class="code-badge">${escapeHtml(g.dersKodu)}</span>
+                ${altBadges}
+                <h2 class="course-title">${escapeHtml(g.dersAdi)}</h2>
+                <span class="class-badge">${escapeHtml(categoryLabel(g.kategori, g.yariyil))}</span>
+                ${g.akts ? `<span class="akts-badge">${g.akts} AKTS</span>` : ""}
+              </div>
+              ${g.items.length > 1 ? `<span class="pill pill-blue">${g.items.length} kayıt</span>` : ""}
+            </div>
+            <div class="cards-grid ${g.items.length > 1 ? "multi" : ""}">
+              ${cardsHtml}
+            </div>
+          </section>
+        `;
+      }).join("");
+
+      if (showMissingTeaser) {
+        teaserEl.classList.add("visible");
+        document.getElementById("missingTeaserText").textContent =
+          `Bu bölümde henüz arşive eklenmemiş ${matchingMissing.length} ders daha var.`;
+        document.getElementById("toggleMissingStudentBtn").textContent = "Eksik Dersleri Göster";
+      } else {
+        teaserEl.classList.remove("visible");
+      }
+
+      if (showMissingSection) {
+        missingSec.classList.add("visible");
+        document.getElementById("missingSectionTitle").textContent =
+          groups.length === 0
+            ? "Henüz Harf Notu Eklenmemiş Dersler"
+            : "Arşive Henüz Eklenmemiş İlgili Dersler";
+        document.getElementById("missingSectionCount").textContent = `${matchingMissing.length} ders`;
+        missingGrid.innerHTML = matchingMissing.map((m) => `
+          <div class="missing-card">
+            <div class="missing-card-top">
+              <span class="missing-code">${escapeHtml(m.dersKodu)}</span>
+              ${m.hasOtherProgram
+                ? `<span class="missing-cross-badge">${escapeHtml(m.otherProgramLabel)}</span>`
+                : `<span class="missing-badge">Veri Bekleniyor</span>`}
+            </div>
+            <div class="missing-name">${escapeHtml(m.ad)}</div>
+            <div class="missing-meta">
+              <span>${escapeHtml(categoryLabel(m.cat, m.yariyil))}</span>
+              <span>${m.akts} AKTS</span>
+            </div>
+          </div>
+        `).join("");
+      } else {
+        missingSec.classList.remove("visible");
+        missingGrid.innerHTML = "";
+      }
+    }
+
+    function renderCard(rec, simScore) {
+      const prog = deriveProgram(rec);
+      const progBadge = programBadgeInfo(rec);
+      const cardKey = `${rec.dersKodu}__${prog}__${rec.donem}__${rec.hoca}__${rec.subeNotu || ""}`.replace(/['\\]/g, "");
+      const hasBut = rec.but && rec.but.length > 0;
+      const hasExams = rec.sinavlar && rec.sinavlar.length > 0;
+      let tab = activeTabs[cardKey] || "final";
+      if (tab === "but" && !hasBut) tab = "final";
+      if (tab === "sinavlar" && !hasExams) tab = "final";
+
+      const manual = isManualRecord(rec);
+      const evalText = manual ? "Manuel / Mutlak" : (rec.degistirildi ? "Bağıl • Değiştirildi" : "Bağıl");
+      const evalClass = manual ? "eval-manual" : (rec.degistirildi ? "eval-changed" : "eval-bagil");
+      const cleanDuzey = (rec.duzey || "").replace(/\[\s*Değişti\s*\]/i, "").trim();
+      const lvlClass = levelBadgeClass(cleanDuzey);
+
+      const activeDistList = tab === "but" ? rec.but : rec.final;
+      const simResult = simulateGrade(rec, simScore);
+      const aaMin = getAaMin(rec);
+      const isUssCourse = getCourseMeta(rec.dersKodu).cat === "uss";
+      let simBadgeHtml = "";
+      if (simResult === "MANUEL") {
+        simBadgeHtml = `<div class="sim-result-badge eval-manual">Manuel</div>`;
+      } else if (simResult) {
+        const st = gradeStyle(simResult);
+        simBadgeHtml = `
+          <div class="sim-result-badge ${st.badge}">
+            <span>${fmtNum(simScore)}</span>
+            <span>&rarr;</span>
+            <span>${escapeHtml(simResult)}</span>
+          </div>
+        `;
+      }
+
+      const bodyHtml = tab === "sinavlar"
+        ? renderExamsBody(rec.sinavlar)
+        : renderDistTable(activeDistList, rec, simResult, tab);
+
+      return `
+        <article class="card">
+          <div class="card-top">
+            <div class="card-meta-row">
+              <div class="term-instructor">
+                <div class="badge-row">
+                  <span class="term-badge">${escapeHtml(rec.donem)}</span>
+                  <span class="meta-badge ${progBadge.cls}">${escapeHtml(progBadge.text)}</span>
+                  <span class="meta-badge ${evalClass}">${escapeHtml(evalText)}</span>
+                  ${rec.subeNotu ? `<span class="meta-badge section-badge">${escapeHtml(rec.subeNotu)}</span>` : ""}
+                  ${cleanDuzey ? `<span class="meta-badge ${lvlClass}">${escapeHtml(cleanDuzey)}</span>` : ""}
+                </div>
+                <div class="instructor-name">${escapeHtml(rec.hoca)}</div>
+                ${isUssCourse && rec.fakulte ? `<div class="faculty-sub">${escapeHtml(rec.fakulte)}</div>` : ""}
+              </div>
+              ${simBadgeHtml}
+            </div>
+
+            <div class="stats-row">
+              <div class="stat-box">
+                <div class="stat-label">Sınıf Ortalaması</div>
+                <div class="stat-val">${fmtNum(rec.ortalama)}</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Standart Sapma</div>
+                <div class="stat-val">${fmtNum(rec.stdSapma)}</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Katılan / Ort.</div>
+                <div class="stat-val">${rec.katilan ?? "—"}${rec.ortKatilan ? ` <span class="stat-sub">/ ${rec.ortKatilan}</span>` : ""}</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">AA Alt Sınırı</div>
+                <div class="stat-val">${manual ? "Manuel" : (aaMin !== null ? fmtNum(aaMin) : "—")}</div>
+              </div>
+            </div>
+
+            <div class="card-tabs">
+              <button type="button" class="tab-btn ${tab === "final" ? "active" : ""}" onclick="setCardTab('${escapeHtml(cardKey)}','final')">
+                Final <span class="tab-count">${rec.katilan ?? (rec.final || []).reduce((s, x) => s + x.sayi, 0)}</span>
+              </button>
+              ${hasBut ? `
+                <button type="button" class="tab-btn ${tab === "but" ? "active" : ""}" onclick="setCardTab('${escapeHtml(cardKey)}','but')">
+                  Bütünleme <span class="tab-count">${rec.butKatilan || rec.but.reduce((s, x) => s + x.sayi, 0)}</span>
+                </button>
+              ` : ""}
+              ${hasExams ? `
+                <button type="button" class="tab-btn ${tab === "sinavlar" ? "active" : ""}" onclick="setCardTab('${escapeHtml(cardKey)}','sinavlar')">
+                  Sınavlar <span class="tab-count">${rec.sinavlar.length}</span>
+                </button>
+              ` : ""}
+            </div>
+          </div>
+
+          <div class="card-body">
+            ${bodyHtml}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderDistTable(list, rec, simResult, tab) {
+      if (!list || !list.length) {
+        return '<div style="padding:16px;text-align:center;font-size:0.82rem;color:#64748b;">Dağılım verisi bulunmuyor.</div>';
+      }
+      const manual = isManualRecord(rec);
+      const hasT = Boolean(rec.hasTScore) && !manual;
+      const total = Math.max(1, list.reduce((s, r) => s + (Number(r.sayi) || 0), 0));
+      const maxCount = Math.max(1, ...list.map((r) => Number(r.sayi) || 0));
+
+      const dateText = tab === "but" ? rec.butTarihi : rec.sonucTarihi;
+      const infoBar = dateText ? `
+        <div class="sub-info-bar">
+          <span>${tab === "but" ? "Bütünleme" : "Final"} İlanı: <strong>${escapeHtml(dateText)}</strong></span>
+          <span>Toplam: <strong>${total} öğrenci</strong></span>
+        </div>
+      ` : "";
+
+      const headHtml = manual
+        ? `<thead><tr><th>Harf</th><th>Dağılım</th><th>Öğrenci</th></tr></thead>`
+        : hasT
+          ? `<thead><tr><th>Harf</th><th>HBN Aralığı</th><th>T-Skoru</th><th>Dağılım</th><th>Öğrenci</th></tr></thead>`
+          : `<thead><tr><th>Harf</th><th>Puan Aralığı</th><th>Dağılım</th><th>Öğrenci</th></tr></thead>`;
+
+      const rowsHtml = list.map((r) => {
+        const st = gradeStyle(r.harf);
+        const sayi = Number(r.sayi) || 0;
+        const pct = Math.round((sayi / total) * 100);
+        const barW = sayi === 0 ? 0 : Math.max(4, Math.round((sayi / maxCount) * 100));
+        const isMatch = simResult && simResult !== "MANUEL" && simResult === r.harf;
+
+        let rangeCell = "";
+        if (!manual) {
+          if (r.min !== null && r.min !== undefined && r.max !== null && r.max !== undefined) {
+            rangeCell = `<td class="col-range">${fmtNum(r.min)} – ${fmtNum(r.max)}</td>`;
+          } else if (r.harf === "F0") {
+            rangeCell = `<td class="col-range" style="color:#64748b;font-size:0.73rem;">Devamsız</td>`;
+          } else {
+            rangeCell = `<td class="col-range" style="color:#64748b;">—</td>`;
+          }
+        }
+
+        let tCell = "";
+        if (hasT) {
+          if (r.tMin !== null && r.tMin !== undefined && r.tMax !== null && r.tMax !== undefined) {
+            tCell = `<td class="col-tscore">${fmtNum(r.tMin)}–${fmtNum(r.tMax)}</td>`;
+          } else {
+            tCell = `<td class="col-tscore">—</td>`;
+          }
+        }
+
+        return `
+          <tr class="${isMatch ? "sim-match" : ""}">
+            <td class="col-letter"><span class="letter-pill ${st.badge}">${escapeHtml(r.harf)}</span></td>
+            ${rangeCell}
+            ${tCell}
+            <td class="col-bar">
+              <div class="bar-track"><div class="bar-fill ${st.bar}" style="width:${barW}%"></div></div>
+            </td>
+            <td class="col-count">${sayi} <span style="color:#94a3b8;font-weight:500;">(%${pct})</span></td>
+          </tr>
+        `;
+      }).join("");
+
+      return `${infoBar}<div class="table-wrap"><table class="grade-table">${headHtml}<tbody>${rowsHtml}</tbody></table></div>`;
+    }
+
+    function renderExamsBody(sinavlar) {
+      if (!sinavlar || !sinavlar.length) {
+        return '<div style="padding:16px;text-align:center;font-size:0.82rem;color:#64748b;">Sınav ortalaması kaydı bulunmuyor.</div>';
+      }
+      return `<div class="exams-list">` + sinavlar.map((s) => {
+        const partPct = s.toplam ? Math.round((s.giren / s.toplam) * 100) : 0;
+        const avgW = Math.min(100, Math.max(0, Number(s.ort) || 0));
+        return `
+          <div class="exam-item">
+            <div class="exam-top">
+              <div class="exam-name">
+                <span>${escapeHtml(s.ad)}</span>
+                <span class="exam-weight">${escapeHtml(s.oran)}</span>
+              </div>
+              <div class="exam-metrics">
+                <span class="exam-part">${s.giren}/${s.toplam} (%${partPct})</span>
+                <span class="exam-avg">${fmtNum(s.ort)}</span>
+              </div>
+            </div>
+            <div class="exam-bar-track">
+              <div class="exam-bar-fill" style="width:${avgW}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("") + `</div>`;
+    }
+
+    window.setCardTab = function (cardKey, tab) {
+      activeTabs[cardKey] = tab;
+      render();
+    };
+
+    /* =========================================================================
+       GELİŞMİŞ OBS HAM METİN AYRIŞTIRICI (3 FORMAT + BÜT + SINAVLAR)
+       ========================================================================= */
+    function parseNumberTr(str) {
+      if (str === null || str === undefined || str === "") return null;
+      const n = parseFloat(String(str).trim().replace(",", "."));
+      return Number.isNaN(n) ? null : n;
+    }
+
+    function parseGradeBlock(blockText) {
+      const lines = blockText.split("\n");
+      const hasHbn = /Hbn\s*Baş\./i.test(blockText);
+      const list = [];
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) continue;
+        const mLetter = line.match(/^(AA|BA|BB|CB|CC|DC|DD|FD|FF|F0)\b(.*)$/i);
+        if (!mLetter) continue;
+
+        const harf = mLetter[1].toUpperCase();
+        const rest = mLetter[2];
+        const nums = (rest.match(/\d+(?:[.,]\d+)?/g) || []).map(parseNumberTr);
+        if (!nums.length) continue;
+
+        if (harf === "F0") {
+          const sayi = Math.round(nums[nums.length - 1]);
+          list.push({ harf, min: null, max: null, sayi });
+        } else if (hasHbn && nums.length >= 5) {
+          list.push({
+            harf,
+            min: nums[2],
+            max: nums[3],
+            tMin: nums[0],
+            tMax: nums[1],
+            sayi: Math.round(nums[4])
+          });
+        } else if (nums.length >= 3) {
+          list.push({
+            harf,
+            min: nums[0],
+            max: nums[1],
+            sayi: Math.round(nums[2])
+          });
+        } else if (nums.length === 1) {
+          list.push({
+            harf,
+            min: null,
+            max: null,
+            sayi: Math.round(nums[0])
+          });
+        }
+      }
+
+      list.sort((a, b) => GRADE_ORDER.indexOf(a.harf) - GRADE_ORDER.indexOf(b.harf));
+      return { list, hasHbn };
+    }
+
+    function parseExamsBlock(text) {
+      const idx = text.indexOf("Sınav Öğrenci Sayıları Ortak Değerlendirme Sonucu");
+      if (idx === -1) return [];
+      const sub = text.slice(idx);
+      const lines = sub.split("\n").map((l) => l.trim()).filter(Boolean);
+      const exams = [];
+      let current = null;
+
+      for (const line of lines) {
+        const headerM = line.match(/^(.+?)\((%\d+)\)\s*İlan Edildi:/i);
+        if (headerM) {
+          if (current) exams.push(current);
+          current = { ad: headerM[1].trim(), oran: headerM[2].trim(), giren: 0, toplam: 0, ort: null };
+          continue;
+        }
+        if (!current) continue;
+        const totM = line.match(/toplam öğrenci sayısı[\s\t:]+(\d+)/i);
+        if (totM) current.toplam = parseInt(totM[1], 10);
+        const girM = line.match(/Sınava giren öğrenci sayısı[\s\t:]+(\d+)/i);
+        if (girM) current.giren = parseInt(girM[1], 10);
+        const ortM = line.match(/not ortalaması[\s\t:]+([0-9]+[.,]?[0-9]*)/i);
+        if (ortM) current.ort = parseNumberTr(ortM[1]);
+      }
+      if (current) exams.push(current);
+      return exams;
+    }
+
+    function parseObsTextMulti(rawText) {
+      const cleaned = rawText.replace(/\r/g, "").trim();
+      const blocks = cleaned.split(/(?====\s*[A-ZÇĞİÖŞÜ0-9]+\s*\|)/i).filter((b) => b.trim().length > 20);
+      const parsed = [];
+
+      for (const block of blocks) {
+        const getVal = (re, src = block) => {
+          const m = src.match(re);
+          return m ? m[1].trim() : "";
+        };
+
+        const dersKodu = getVal(/Ders Kodu[\s\t:]+([A-ZÇĞİÖŞÜ0-9]+)/i) || getVal(/===\s*([A-ZÇĞİÖŞÜ0-9]+)/i);
+        const dersAdi = getVal(/Ders Adı[\s\t:]+([^\n]+)/i);
+        if (!dersKodu && !dersAdi) continue;
+
+        const fakulte = getVal(/Fakülte Program[\s\t:]+([^\n]+)/i);
+        const donem = getVal(/Dönem:\s*([^=\n]+)/i) || "2025-2026 Bahar";
+        const hoca = formatInstructorName(getVal(/Öğretim Elemanı[\s\t:]+([^\n]+)/i) || "-");
+
+        const normStart = block.indexOf("Harf Aralıkları Dağılımı");
+        const finalMetaStart = block.indexOf("\nFinal\n");
+        const butStart = block.indexOf("Bütünleme Harf Aralıkları Dağılımı");
+        const butMetaStart = block.indexOf("\nBütünleme\n");
+        const examStart = block.indexOf("Sınav Öğrenci Sayıları Ortak Değerlendirme Sonucu");
+
+        const finalEnd = finalMetaStart !== -1 ? finalMetaStart : (butStart !== -1 ? butStart : (examStart !== -1 ? examStart : block.length));
+        const finalDistText = normStart !== -1 ? block.slice(normStart, finalEnd) : "";
+        const finalParsed = parseGradeBlock(finalDistText);
+
+        let butParsed = { list: [], hasHbn: false };
+        if (butStart !== -1) {
+          const butEnd = butMetaStart !== -1 ? butMetaStart : (examStart !== -1 ? examStart : block.length);
+          butParsed = parseGradeBlock(block.slice(butStart, butEnd));
+        }
+
+        const metaText = finalMetaStart !== -1
+          ? block.slice(finalMetaStart, butStart !== -1 ? butStart : (examStart !== -1 ? examStart : block.length))
+          : block;
+
+        const degistirildi = /Harf Aralıkları Değiştirildi[\s\t:]+Evet/i.test(metaText);
+        const degSekli = getVal(/Değerlendirme Şekli[\s\t:]+([^\n]+)/i, metaText) || "Bağıl";
+        const sonucTarihi = getVal(/Sonuç Durum Tarihi[\s\t:]+([^\n]+)/i, metaText);
+        const ortalama = parseNumberTr(getVal(/Sınıf Ortalaması[\s\t:]+([0-9]+[.,]?[0-9]*)/i, metaText));
+        const stdSapma = parseNumberTr(getVal(/Standart Sapma[\s\t:]+([0-9]+[.,]?[0-9]*)/i, metaText));
+        const katilan = parseInt(getVal(/Sınava Katılan Öğrenci Sayısı[\s\t:]+(\d+)/i, metaText) || "0", 10) || null;
+        const ortKatilan = parseInt(getVal(/Sınıf Ort\.Katılan Öğr\.Sayısı[\s\t:]+(\d+)/i, metaText) || "0", 10) || null;
+        const duzey = getVal(/Sınıf Düzeyi[\s\t:]+([^\n]+)/i, metaText);
+
+        let butKatilan = 0;
+        let butTarihi = "";
+        if (butMetaStart !== -1) {
+          const bMeta = block.slice(butMetaStart, examStart !== -1 ? examStart : block.length);
+          butKatilan = parseInt(getVal(/Sınava Katılan Öğrenci Sayısı[\s\t:]+(\d+)/i, bMeta) || "0", 10);
+          butTarihi = getVal(/Sonuç Durum Tarihi[\s\t:]+([^\n]+)/i, bMeta);
+        }
+
+        const degerlendirme = normalizeTr(degSekli).includes("manuel") ? "Manuel / Mutlak" : "Bağıl";
+        const isEnglishBlock =
+          /^MSE/i.test(dersKodu) ||
+          /ingilizce|english/i.test(fakulte) ||
+          /\(İngilizce\)\s*Sınav Müfredatı/i.test(block);
+        const cCode = canonicalCode(dersKodu);
+        const altKod = cCode !== dersKodu ? dersKodu : "";
+        const cat = deriveCategory(cCode);
+        const program = cat === "uss" ? "uss" : (isEnglishBlock ? "en" : "tr");
+
+        parsed.push({
+          dersKodu: cCode,
+          altKod,
+          program,
+          dersAdi,
+          fakulte,
+          kategori: cat,
+          donem,
+          hoca,
+          degerlendirme,
+          degistirildi,
+          sonucTarihi,
+          ortalama,
+          stdSapma,
+          katilan,
+          ortKatilan,
+          duzey,
+          hasTScore: finalParsed.hasHbn,
+          butTarihi,
+          butKatilan,
+          final: finalParsed.list,
+          but: butParsed.list,
+          sinavlar: parseExamsBlock(block)
+        });
+      }
+      return parsed;
+    }
+
+    /* =========================================================================
+       TSV / CSV DÖNÜŞÜMÜ VE CANLI GOOGLE E-TABLO YÜKLEYİCİ
+       ========================================================================= */
+    const TSV_HEADERS = [
+      "dersKodu", "altKod", "program", "dersAdi", "fakulte", "kategori", "donem", "hoca", "subeNotu",
+      "degerlendirme", "degistirildi", "sonucTarihi", "ortalama", "stdSapma",
+      "katilan", "ortKatilan", "duzey", "hasTScore", "butTarihi", "butKatilan",
+      "final_json", "but_json", "sinavlar_json"
+    ];
+
+    function recordsToTsv(list) {
+      const lines = [TSV_HEADERS.join("\t")];
+      for (const r of list) {
+        lines.push([
+          r.dersKodu, r.altKod || "", deriveProgram(r), r.dersAdi, r.fakulte || "", deriveCategory(r.dersKodu),
+          r.donem, r.hoca, r.subeNotu || "", r.degerlendirme, r.degistirildi ? "true" : "false",
+          r.sonucTarihi || "", r.ortalama ?? "", r.stdSapma ?? "",
+          r.katilan ?? "", r.ortKatilan ?? "", r.duzey || "",
+          r.hasTScore ? "true" : "false", r.butTarihi || "", r.butKatilan ?? 0,
+          JSON.stringify(r.final || []), JSON.stringify(r.but || []), JSON.stringify(r.sinavlar || [])
+        ].join("\t"));
+      }
+      return lines.join("\n");
+    }
+
+    function parseCsv(text) {
+      const rows = [];
+      let row = [], field = "", inQ = false;
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i], n = text[i + 1];
+        if (inQ) {
+          if (c === '"' && n === '"') { field += '"'; i++; }
+          else if (c === '"') inQ = false;
+          else field += c;
+        } else {
+          if (c === '"') inQ = true;
+          else if (c === ",") { row.push(field); field = ""; }
+          else if (c === "\r" && n === "\n") { row.push(field); rows.push(row); row = []; field = ""; i++; }
+          else if (c === "\n") { row.push(field); rows.push(row); row = []; field = ""; }
+          else field += c;
+        }
+      }
+      if (field.length || row.length) { row.push(field); rows.push(row); }
+      return rows.filter((r) => r.some((x) => x.trim() !== ""));
+    }
+
+    async function loadGoogleSheetCsv(url, isTest = false) {
+      const banner = document.getElementById("sourceBanner");
+      const bannerText = document.getElementById("sourceBannerText");
+      if (!isTest) {
+        liveSheetStatus = "loading";
+        updateSheetStatusUi();
+      }
+      try {
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const rows = parseCsv(await res.text());
+        if (rows.length < 2) throw new Error("CSV içinde veri satırı bulunamadı.");
+
+        const h = rows[0].map((x) => x.trim());
+        const col = (name) => h.indexOf(name);
+        const safeJson = (v) => { try { return v ? JSON.parse(v) : []; } catch { return []; } };
+        const loaded = [];
+
+        for (let i = 1; i < rows.length; i++) {
+          const r = rows[i];
+          const getCol = (name) => {
+            const idx = col(name);
+            return idx !== -1 ? (r[idx] || "").trim() : "";
+          };
+          const kod = getCol("dersKodu");
+          if (!kod) continue;
+          loaded.push(normalizeRecord({
+            dersKodu: kod,
+            altKod: getCol("altKod"),
+            program: getCol("program") || undefined,
+            dersAdi: getCol("dersAdi"),
+            fakulte: getCol("fakulte"),
+            kategori: getCol("kategori") || deriveCategory(kod),
+            donem: getCol("donem"),
+            hoca: getCol("hoca"),
+            subeNotu: getCol("subeNotu"),
+            degerlendirme: getCol("degerlendirme") || "Bağıl",
+            degistirildi: getCol("degistirildi").toLowerCase() === "true",
+            sonucTarihi: getCol("sonucTarihi"),
+            ortalama: parseNumberTr(getCol("ortalama")),
+            stdSapma: parseNumberTr(getCol("stdSapma")),
+            katilan: parseInt(getCol("katilan"), 10) || null,
+            ortKatilan: parseInt(getCol("ortKatilan"), 10) || null,
+            duzey: getCol("duzey"),
+            hasTScore: getCol("hasTScore").toLowerCase() === "true",
+            butTarihi: getCol("butTarihi"),
+            butKatilan: parseInt(getCol("butKatilan"), 10) || 0,
+            final: safeJson(getCol("final_json")),
+            but: safeJson(getCol("but_json")),
+            sinavlar: safeJson(getCol("sinavlar_json"))
+          }));
+        }
+
+        if (!loaded.length) throw new Error("Geçerli ders kaydı bulunamadı.");
+        records = harmonizeInstructors(loaded);
+        liveSheetStatus = "loaded";
+        populateFilters();
+        renderCategoryTabs();
+        render();
+        banner.classList.remove("error");
+        bannerText.textContent = `Canlı Google E-Tablo yüklendi (${records.length} kayıt).`;
+        banner.classList.add("visible");
+        updateSheetStatusUi();
+        if (isTest) showToast(`Bağlantı başarılı: ${records.length} kayıt yüklendi!`);
+      } catch (err) {
+        if (!isTest) {
+          liveSheetStatus = "error";
+          banner.classList.add("error", "visible");
+          bannerText.textContent = `Canlı Google E-Tablo yüklenemedi (${err.message}). Yedek gömülü veriler gösteriliyor.`;
+          updateSheetStatusUi(err.message);
+        }
+        if (isTest) showToast("CSV yükleme hatası: " + err.message, true);
+      }
+    }
+
+    /* =========================================================================
+       OLAY DİNLEYİCİLERİ VE BAŞLATMA
+       ========================================================================= */
+    document.addEventListener("DOMContentLoaded", () => {
+      const searchInput = document.getElementById("searchInput");
+      const simInput = document.getElementById("simInput");
+      const viewModeSelect = document.getElementById("viewModeSelect");
+      const termFilter = document.getElementById("termFilter");
+      const instructorFilter = document.getElementById("instructorFilter");
+      const sortSelect = document.getElementById("sortSelect");
+      const filtersDrawer = document.getElementById("filtersDrawer");
+      const toggleFiltersBtn = document.getElementById("toggleFiltersBtn");
+
+      function resetAllFilters() {
+        searchInput.value = "";
+        simInput.value = "";
+        viewModeSelect.value = "available";
+        termFilter.value = "";
+        instructorFilter.value = "";
+        sortSelect.value = "code";
+        activeCategory = "all";
+        activeSubSem = "";
+        activeProgram = "all";
+        studentShowMissing = false;
+        renderCategoryTabs();
+        render();
+      }
+
+      searchInput.addEventListener("input", render);
+      simInput.addEventListener("input", render);
+      viewModeSelect.addEventListener("change", render);
+      termFilter.addEventListener("change", render);
+      instructorFilter.addEventListener("change", render);
+      sortSelect.addEventListener("change", render);
+
+      toggleFiltersBtn.addEventListener("click", () => {
+        const isOpen = filtersDrawer.classList.toggle("open");
+        toggleFiltersBtn.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      document.getElementById("clearSearchBtn").addEventListener("click", () => {
+        searchInput.value = "";
+        searchInput.focus();
+        render();
+      });
+
+      document.getElementById("clearSimBtn").addEventListener("click", () => {
+        simInput.value = "";
+        simInput.focus();
+        render();
+      });
+
+      document.getElementById("resetFiltersBtn").addEventListener("click", resetAllFilters);
+      document.getElementById("emptyResetBtn").addEventListener("click", resetAllFilters);
+      document.getElementById("copyWpMissingBtn").addEventListener("click", copyMissingForWp);
+
+      document.getElementById("toggleMissingStudentBtn").addEventListener("click", () => {
+        studentShowMissing = true;
+        render();
+      });
+
+      // Program filtresi (%30 İNG / %100 İNG)
+      document.querySelectorAll("#programTabs .prog-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeProgram = btn.dataset.prog;
+          studentShowMissing = false;
+          renderCategoryTabs();
+          render();
+        });
+      });
+
+      document.getElementById("fallbackShowAllBtn").addEventListener("click", () => {
+        activeProgram = "all";
+        studentShowMissing = false;
+        renderCategoryTabs();
+        render();
+      });
+
+      // Güz / Bahar alt filtresi
+      document.querySelectorAll("#semSubFilter .sem-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeSubSem = btn.dataset.sem;
+          studentShowMissing = false;
+          render();
+        });
+      });
+
+      // Yönetici Modu Geçişi
+      document.getElementById("toggleAdminFooterBtn").addEventListener("click", () => {
+        setAdminMode(!isAdminMode, true);
+      });
+      document.getElementById("exitAdminBtn").addEventListener("click", () => {
+        setAdminMode(false, true);
+      });
+
+      // Yukarı Çık Butonu
+      const scrollTopBtn = document.getElementById("scrollTopBtn");
+      window.addEventListener("scroll", () => {
+        scrollTopBtn.classList.toggle("visible", window.scrollY > 360);
+      }, { passive: true });
+      scrollTopBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      // Yönetici Modalı
+      const modal = document.getElementById("adminModal");
+      const openModal = () => modal.classList.add("open");
+      const closeModal = () => modal.classList.remove("open");
+
+      document.getElementById("openAdminBtn").addEventListener("click", openModal);
+      document.getElementById("closeAdminBtn").addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+      });
+
+      // Modal Sekmeleri
+      const mTabParser = document.getElementById("mTabParser");
+      const mTabSheet = document.getElementById("mTabSheet");
+      const paneParser = document.getElementById("paneParser");
+      const paneSheet = document.getElementById("paneSheet");
+
+      mTabParser.addEventListener("click", () => {
+        mTabParser.classList.add("active");
+        mTabSheet.classList.remove("active");
+        paneParser.classList.add("active");
+        paneSheet.classList.remove("active");
+      });
+      mTabSheet.addEventListener("click", () => {
+        mTabSheet.classList.add("active");
+        mTabParser.classList.remove("active");
+        paneSheet.classList.add("active");
+        paneParser.classList.remove("active");
+      });
+
+      // OBS Metni Ayrıştır ve Ekle
+      document.getElementById("parseAddBtn").addEventListener("click", () => {
+        const raw = document.getElementById("obsInput").value.trim();
+        if (!raw) return showToast("Lütfen OBS metnini yapıştır.", true);
+        const parsed = parseObsTextMulti(raw);
+        if (!parsed.length) return showToast("Geçerli bir OBS ders bloğu bulunamadı.", true);
+
+        let added = 0, updated = 0;
+        for (const rawItem of parsed) {
+          const item = normalizeRecord(rawItem);
+          const itemProg = deriveProgram(item);
+          const idx = records.findIndex(
+            (r) =>
+              canonicalCode(r.dersKodu) === canonicalCode(item.dersKodu) &&
+              r.donem === item.donem &&
+              hocaKey(r.hoca) === hocaKey(item.hoca) &&
+              deriveProgram(r) === itemProg
+          );
+          if (idx !== -1) {
+            records[idx] = item;
+            updated++;
+          } else {
+            records.push(item);
+            added++;
+          }
+          saveCustomRecord(item);
+        }
+
+        harmonizeInstructors(records);
+        populateFilters();
+        renderCategoryTabs();
+        render();
+        updateSheetStatusUi();
+        const box = document.getElementById("parseResultBox");
+        box.textContent = `Tamamlandı: ${added} yeni ders eklendi, ${updated} mevcut ders güncellendi (${parsed.map((p) => p.dersKodu).join(", ")}).`;
+        box.classList.add("visible");
+        showToast(`${parsed.length} ders ayrıştırıldı ve kaydedildi!`);
+      });
+
+      // Eklenenleri Sıfırla
+      document.getElementById("resetLocalBtn").addEventListener("click", () => {
+        localStorage.removeItem(LOCAL_STORAGE_KEY);
+        loadInitialRecords();
+        populateFilters();
+        renderCategoryTabs();
+        render();
+        document.getElementById("parseResultBox").classList.remove("visible");
+        showToast("Yerel olarak eklenen kayıtlar sıfırlandı.");
+      });
+
+      // JSON Kopyala
+      document.getElementById("copyJsonBtn").addEventListener("click", () => {
+        const ok = copyToClipboard(JSON.stringify(records, null, 2));
+        showToast(ok ? `${records.length} dersin JSON verisi kopyalandı.` : "Kopyalama başarısız.", !ok);
+      });
+
+      // TSV Kopyala
+      document.getElementById("copyTsvBtn").addEventListener("click", () => {
+        if (CONFIG.GOOGLE_SHEET_CSV_URL && liveSheetStatus !== "loaded") {
+          return showToast("Canlı E-Tablo henüz yüklenmedi! Tablodaki verilerin ezilmemesi için kopyalama engellendi.", true);
+        }
+        const ok = copyToClipboard(recordsToTsv(records));
+        showToast(ok ? `${records.length} ders TSV olarak kopyalandı!` : "Kopyalama başarısız.", !ok);
+      });
+
+      // Canlı CSV Testi
+      document.getElementById("testCsvBtn").addEventListener("click", () => {
+        const url = document.getElementById("csvUrlInput").value.trim();
+        if (!url) return showToast("Lütfen geçerli bir CSV bağlantısı gir.", true);
+        loadGoogleSheetCsv(url, true);
+      });
+
+      // Başlat
+      const csvInput = document.getElementById("csvUrlInput");
+      if (csvInput && CONFIG.GOOGLE_SHEET_CSV_URL) {
+        csvInput.value = CONFIG.GOOGLE_SHEET_CSV_URL;
+      }
+      loadInitialRecords();
+      populateFilters();
+      setAdminMode(detectInitialAdminMode(), false);
+      updateSheetStatusUi();
+      if (CONFIG.GOOGLE_SHEET_CSV_URL) {
+        loadGoogleSheetCsv(CONFIG.GOOGLE_SHEET_CSV_URL, false);
+      }
+    });
+  </script>
+</body>
+</html>
