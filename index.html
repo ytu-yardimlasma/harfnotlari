@@ -3383,7 +3383,21 @@
         }
 
         if (!loaded.length) throw new Error("Geçerli ders kaydı bulunamadı.");
-        records = harmonizeInstructors(loaded);
+        // CSV could lag behind the embedded archive. Merge its rows into the
+        // current list instead of replacing newer records with an older snapshot.
+        const merged = records.slice();
+        for (const item of loaded) {
+          const idx = merged.findIndex((existing) =>
+            canonicalCode(existing.dersKodu) === canonicalCode(item.dersKodu) &&
+            existing.donem === item.donem &&
+            hocaKey(existing.hoca) === hocaKey(item.hoca) &&
+            deriveProgram(existing) === item.program &&
+            distributionSignature(existing) === distributionSignature(item)
+          );
+          if (idx === -1) merged.push(item);
+          else merged[idx] = item;
+        }
+        records = harmonizeInstructors(merged);
         liveSheetStatus = "loaded";
         populateFilters();
         document.dispatchEvent(new Event("archive-data-ready"));
