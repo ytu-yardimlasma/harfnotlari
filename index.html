@@ -1,3 +1,5 @@
+Warning: fs was declared with const; use let for reassignable variables.
+Warning: s was declared with const; use let for reassignable variables.
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -5,6 +7,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#0b0c10" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <title>YTÜ Yardımlaşma MMM — Harf Notu Arşivi</title>
   <style>
     /* =========================================================================
@@ -32,8 +37,8 @@
       --radius-sm: 10px;
       --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
       --shadow-md: 0 12px 28px rgba(15, 23, 42, 0.16);
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -1497,7 +1502,9 @@
     .header-counter { color:#f1dfb1; background:rgba(185,151,85,.12); border-color:rgba(212,181,111,.38); }
     .btn-ghost { color:#f5f0e5; background:rgba(255,255,255,.06); border-color:rgba(212,181,111,.42); }
     .btn-ghost:hover { background:rgba(185,151,85,.16); }
-    .sticky-controls { background:rgba(247,248,250,.96); border-bottom:1px solid var(--border); }
+    /* Keep the filter area in the document flow so it scrolls away on mobile. */
+    .sticky-controls { position:static; top:auto; background:var(--bg); border-bottom:1px solid var(--border); box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none; }
+    .controls-inner { padding-top:8px; padding-bottom:8px; gap:6px; }
     .course-picker { max-width:900px; margin:0 auto; padding:26px 16px 18px; }
     .course-picker h2 { font-size:1.35rem; letter-spacing:-.025em; margin-bottom:4px; }
     .course-picker p { color:var(--text-muted); font-size:.9rem; margin-bottom:16px; }
@@ -3413,7 +3420,7 @@
         activeSubSem = "";
         activeProgram = "all";
         studentShowMissing = false;
-        document.getElementById("yearPicker").value = "";
+        document.getElementById("yearPicker").value = document.getElementById("yearPicker").options[1]?.value || "";
         document.getElementById("semesterPicker").value = "";
         document.getElementById("instructorPicker").value = "";
         renderCategoryTabs();
@@ -3626,19 +3633,19 @@
       const syncFilterMenus = () => {
         const oldYear = year.value;
         const terms = [...termFilter.options].map((option) => option.value).filter(Boolean);
-        const years = [...new Set(terms.map((term) => term.match(/^(\d{4}-\d{4})\s+/)?.[1]).filter(Boolean))];
+        const years = [...new Set(terms.map((term) => term.match(/^(\d{4}-\d{4})\s+/)?.[1]).filter(Boolean))].sort((a, b) => Number(b.slice(0, 4)) - Number(a.slice(0, 4)));
         year.innerHTML = '<option value="">Tüm yıllar</option>' + years.map((value) => `<option value="${value}">${value}</option>`).join("");
-        if (years.includes(oldYear)) year.value = oldYear;
+        year.value = years.includes(oldYear) ? oldYear : (years[0] || "");
         instructor.innerHTML = '<option value="">Tüm öğretim elemanları</option>' + [...instructorFilter.options].filter((option) => option.value).map((option) => `<option value="${option.value}">${option.textContent}</option>`).join("");
         applyFilters();
       };
       const applyFilters = () => {
-        const match = [...termFilter.options].find((option) => {
+        const match = year.value && semester.value ? [...termFilter.options].find((option) => {
           if (!option.value) return false;
           const yearMatches = !year.value || option.value.startsWith(year.value + " ");
           const semMatches = !semester.value || option.value.endsWith(" " + semester.value);
           return yearMatches && semMatches;
-        });
+        }) : null;
         termFilter.value = match ? match.value : "";
         instructorFilter.value = instructor.value;
         termFilter.dispatchEvent(new Event("change", { bubbles:true }));
