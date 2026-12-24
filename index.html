@@ -2725,11 +2725,20 @@
         return true;
       };
 
-      const filtered = viewMode === "missing" ? [] : records.filter((rec) => {
+      let filtered = viewMode === "missing" ? [] : records.filter((rec) => {
         if (!matchesCommonFilters(rec)) return false;
         if (activeProgram !== "all" && deriveProgram(rec) !== activeProgram) return false;
         return true;
       });
+
+      // Ders adı, kodu ve öğretim elemanı eşleşmelerine öncelik ver.
+      if (searchWords.length > 1) {
+        const primary = filtered.filter(rec => {
+          const hay = normalizeTr([rec.dersKodu, rec.altKod, rec.dersAdi, rec.hoca].join(" ")).replace(/[^a-z0-9]+/g, " ");
+          return searchWords.every(word => hay.includes(word));
+        });
+        if (primary.length) filtered = primary;
+      }
 
       const groupsMap = new Map();
       filtered.forEach((rec) => {
