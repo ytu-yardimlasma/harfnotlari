@@ -35,16 +35,6 @@
   panel.style.cssText = "position:fixed;right:10px;bottom:10px;z-index:2147483647;width:min(310px,calc(100vw - 20px));max-height:45vh;overflow:auto;background:#fff;color:#14202b;border:1px solid #cbd5e1;border-radius:10px;box-shadow:0 6px 24px #0004;padding:8px;font:12px/1.4 system-ui,sans-serif";
   panel.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><b>OBS veri toplayıcı</b><button data-x style="padding:3px 8px">×</button></div><div data-main><p data-status style="margin:7px 0;color:#475569">Ders listesi açıkken başlayabilirsin. Veriler sadece bu tarayıcıda kalır.</p><div style="display:flex;flex-wrap:wrap;gap:5px"><button data-scan>Tüm dönemleri topla</button><button data-approve disabled>Önizlemeyi kaydet</button><button data-export>JSON indir</button><button data-copy>JSON kopyala</button></div><p data-summary style="white-space:pre-line;margin:7px 0;color:#475569"></p><small>Bu araç OBS’ye giriş bilgisi göndermez ve veriyi otomatik yüklemez.</small></div>`;
   rootDoc.body.appendChild(panel);
-  const warning = rootDoc.createElement("p");
-  warning.style.cssText = "margin:7px 0;padding:7px;border-radius:6px;background:#fff3cd;color:#684500;font-weight:600";
-  panel.querySelector("[data-status]").before(warning);
-  const showTabWarning = () => {
-    warning.textContent = rootDoc.hidden
-      ? "OBS sekmesi arka planda. Taramaya devam etmek için bu sekmeye dön."
-      : "Tarama boyunca bu sekmeyi açık tut. Başka sekmeye geçmek taramayı yavaşlatabilir veya duraklatabilir.";
-  };
-  showTabWarning();
-  rootDoc.addEventListener("visibilitychange", showTabWarning);
   const status = panel.querySelector("[data-status]"), summary = panel.querySelector("[data-summary]");
   panel.querySelectorAll("button").forEach((b) => { b.style.cssText += ";border:0;border-radius:6px;background:#e7edf2;color:#172b3a;padding:7px 9px;font-weight:600;cursor:pointer"; });
   const say = (s) => { status.textContent = s; };
@@ -223,7 +213,7 @@
   };
   const download = () => { const data = load(); if (!data.length) return say("İndirilecek kayıt yok."); const a = rootDoc.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" })); a.download = "obs-harf-notlari.json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
   panel.addEventListener("click", async (e) => {
-    if (e.target.closest("[data-x]")) { rootDoc.removeEventListener("visibilitychange", showTabWarning); panel.remove(); }
+    if (e.target.closest("[data-x]")) panel.remove();
     if (e.target.closest("[data-scan]")) { e.target.disabled = true; try { await scan(); } catch (err) { say(`Tarama durdu: ${err.message}`); } finally { const b = panel.querySelector("[data-scan]"); if (b) b.disabled = false; } }
     if (e.target.closest("[data-approve]")) { const all = load(), known = new Set(all.map(signature)); const fresh = pending.filter((r) => !known.has(signature(r))); save([...all, ...fresh]); pending = []; panel.querySelector("[data-approve]").disabled = true; summary.textContent = `Onaylandı: ${fresh.length} kayıt yerel olarak kaydedildi. Toplam ${all.length + fresh.length}. JSON indirip kendin paylaşabilirsin.`; say("Kaydedildi; istersen şimdi JSON indir."); }
     if (e.target.closest("[data-export]")) download();
@@ -231,4 +221,3 @@
   });
   summary.textContent = `Yerel kayıt: ${load().length}`;
 })();
-
