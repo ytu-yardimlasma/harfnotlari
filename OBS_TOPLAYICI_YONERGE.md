@@ -11,7 +11,7 @@ Bu yönerge bilgisayarda Chrome veya Edge kullanan öğrenciler içindir. Her ak
 
 ## 2. Toplayıcı kodunu çalıştır
 
-1. [Toplayıcı kodunu aç](https://ytu-yardimlasma.github.io/harfnotlari/obs-toplayici-v4.js).
+1. [Toplayıcı kodunu aç](https://raw.githubusercontent.com/ytu-yardimlasma/harfnotlari/main/obs-toplayici-v4.js).
 2. Kod sayfasında `Ctrl+A` ve `Ctrl+C` tuşlarına bas.
 3. OBS sekmesine dön ve `F12` tuşuna bas.
 4. Açılan geliştirici araçlarında **Console** veya **Konsol** sekmesini seç.
@@ -20,7 +20,7 @@ Bu yönerge bilgisayarda Chrome veya Edge kullanan öğrenciler içindir. Her ak
 
 ## 3. Dosyayı hazırla ve gönder
 
-1. Panelde bulunan ve okunamayan dersleri gösteren özeti kontrol et. Tarama bittikten sonra **Yerelde kaydet** düğmesine bas. Bu adım kayıtları yalnızca kendi tarayıcında saklar.
+1. Panelde bulunan ve okunamayan dersleri gösteren özeti kontrol et. Yeni kayıt varsa **Yerelde kaydet** düğmesine bas. Düğme kapalıysa kayıtlar bu tarayıcıda zaten vardır; dönem dosyasını yine indirebilirsin. Kaydetme yalnızca kendi tarayıcına yazar.
 2. Paneldeki dönem listesinden az önce taradığın dönemi seç.
 3. **Dönemi JSON indir** düğmesine bas. Bilgisayarına `.json` uzantılı bir dosya inecek.
 4. [Veri gönderme formunu aç](https://docs.google.com/forms/d/e/1FAIpQLSc9A1CyLUpmNjrnHXjq3Bnd3pkZcACOiNEX_jnUEHk_E-_nQw/viewform), JSON dosyasını yükle ve formu gönder.
