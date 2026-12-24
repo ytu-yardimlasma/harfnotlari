@@ -2706,6 +2706,7 @@
         noticeEl.classList.remove("visible");
       }
 
+      const searchWords = q.match(/[a-z0-9]+/g) || [];
       const matchesCommonFilters = (rec) => {
         const meta = getCourseMeta(rec.dersKodu);
         const cat = meta.cat;
@@ -2718,7 +2719,8 @@
         if (q) {
           const progText = deriveProgram(rec) === "en" ? "%100 ingilizce mse" : (deriveProgram(rec) === "tr" ? "%30 ingilizce turkce mem" : "ortak uss");
           const hay = normalizeTr(`${rec.dersKodu} ${rec.altKod || ""} ${rec.dersAdi} ${rec.hoca} ${rec.subeNotu || ""} ${rec.donem} ${rec.fakulte || ""} ${progText}`);
-          if (!hay.includes(q)) return false;
+          const searchable = hay.replace(/[^a-z0-9]+/g, " ");
+          if (!searchWords.every(word => searchable.includes(word))) return false;
         }
         return true;
       };
