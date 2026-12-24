@@ -11,7 +11,7 @@ Bu yönerge bilgisayarda Chrome veya Edge kullanan öğrenciler içindir. Her ak
 
 ## 2. Toplayıcı kodunu çalıştır
 
-1. [Toplayıcı kodunu aç](https://raw.githubusercontent.com/ytu-yardimlasma/harfnotlari/main/obs-toplayici-v5.js).
+1. [Toplayıcı kodunu aç](https://raw.githubusercontent.com/ytu-yardimlasma/harfnotlari/main/obs-toplayici-v6.js).
 2. Kod sayfasında `Ctrl+A` ve `Ctrl+C` tuşlarına bas.
 3. OBS sekmesine dön ve `F12` tuşuna bas.
 4. Açılan geliştirici araçlarında **Console** veya **Konsol** sekmesini seç.
@@ -28,8 +28,9 @@ Bu yönerge bilgisayarda Chrome veya Edge kullanan öğrenciler içindir. Her ak
 
 ## Bilmen gerekenler
 
-- Toplayıcı OBS sayfasında görünen derslerin istatistik düğmelerini sırayla açıp harf dağılımlarını okur. OBS’de dönem okunamazsa kayıtların birbirine karışmaması için taramayı başlatmaz. İstatistik ekranı açılmayan veya harf dağılımı bulunmayan dersleri özet bölümünde bildirir.
+- Toplayıcı OBS sayfasında görünen derslerin istatistik düğmelerini sırayla açıp harf dağılımlarını okur. Yıl ve yarıyıl OBS’de ayrı seçim alanlarında olsa bile bunları birleştirir. Dönem okunamazsa kayıtların birbirine karışmaması için taramayı başlatmaz. İstatistik ekranı açılmayan veya harf dağılımı bulunmayan dersleri özet bölümünde bildirir.
 - Kod veriyi kendiliğinden siteye veya başka bir sunucuya göndermez. Önce tarayıcıda önizlersin, yerelde kaydedersin, sonra dönem dosyasını form üzerinden gönderirsin.
 - Kayıtlar tarayıcıda dönemlerine göre ayrı saklanır. Panelde hem seçili dönem toplamı hem tüm dönemlerin toplamı görünür. Önceki v4 sürümünde aynı tarayıcıda saklanan kayıtlar da korunur.
+- Eski kayıtlarda yarıyıl bulunmuyorsa dönem listesinde `yarıyıl bilgisi eksik` etiketi görünür. Bu kayıtların Güz mü Bahar mı olduğu eldeki veriden anlaşılamadığı için yeni sürüm tahmin etmez.
 - Form gönderildikten sonra veri yönetici kontrol kuyruğuna gider. Siteye ancak yönetici onayından sonra eklenir.
 
