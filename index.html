@@ -980,6 +980,10 @@
       background: rgba(15, 23, 42, 0.1);
     }
 
+    .extra-stats { margin: 0 13px 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .extra-stats h3 { margin: 0 0 8px; font-size: .85rem; color: var(--text-light); font-weight: 650; }
+    .extra-stats .stats-row { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
+
     /* TABLO & DAĞILIM ÇUBUKLARI */
     .card-body {
       padding: 6px 0 8px;
@@ -2923,6 +2927,24 @@
       }
     }
 
+    function renderExtraStats(rec, aaMin) {
+      const fields = [
+        ["Sınıf ortalaması", rec.ortalama],
+        ["Standart sapma", rec.stdSapma],
+        ["Sınava katılan öğrenci", rec.katilan],
+        ["Sınıf ortalamasına katılan öğrenci", rec.ortKatilan],
+        ["AA alt sınırı", aaMin]
+      ].filter(([, value]) => value !== null && value !== undefined && String(value).trim() !== "" && Number.isFinite(Number(value)));
+      if (!fields.length) return "";
+      return `<section class="extra-stats" aria-label="Ek istatistikler">
+        <h3>Ek istatistikler</h3>
+        <div class="stats-row">${fields.map(([label, value]) => `
+          <div class="stat-box"><div class="stat-label">${label}</div>
+          <div class="stat-val">${fmtNum(value)}</div></div>`).join("")}
+        </div>
+      </section>`;
+    }
+
     function renderCard(rec, simScore) {
       const prog = deriveProgram(rec);
       const progBadge = programBadgeInfo(rec);
@@ -2979,25 +3001,6 @@
               ${simBadgeHtml}
             </div>
 
-            <div class="stats-row">
-              <div class="stat-box">
-                <div class="stat-label">Sınıf Ortalaması</div>
-                <div class="stat-val">${fmtNum(rec.ortalama)}</div>
-              </div>
-              <div class="stat-box">
-                <div class="stat-label">Standart Sapma</div>
-                <div class="stat-val">${fmtNum(rec.stdSapma)}</div>
-              </div>
-              <div class="stat-box">
-                <div class="stat-label">Katılan / Ort.</div>
-                <div class="stat-val">${rec.katilan ?? "—"}${rec.ortKatilan ? ` <span class="stat-sub">/ ${rec.ortKatilan}</span>` : ""}</div>
-              </div>
-              <div class="stat-box">
-                <div class="stat-label">AA Alt Sınırı</div>
-                <div class="stat-val">${manual ? "Manuel" : (aaMin !== null ? fmtNum(aaMin) : "—")}</div>
-              </div>
-            </div>
-
             <div class="card-tabs">
               <button type="button" class="tab-btn ${tab === "final" ? "active" : ""}" onclick="setCardTab('${escapeHtml(cardKey)}','final')">
                 Final <span class="tab-count">${rec.katilan ?? (rec.final || []).reduce((s, x) => s + x.sayi, 0)}</span>
@@ -3018,6 +3021,7 @@
           <div class="card-body">
             ${bodyHtml}
           </div>
+          ${renderExtraStats(rec, aaMin)}
         </article>
       `;
     }
