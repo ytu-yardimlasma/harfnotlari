@@ -47,6 +47,7 @@
   const allRecords = () => allTerms().flatMap((term) => loadTerm(term));
   const saveTerm = (term, rows) => localStorage.setItem(termKey(term), JSON.stringify(rows));
   rootDoc.getElementById(PANEL_ID)?.remove();
+  rootDoc.getElementById("obs-toplayici-v4")?.remove();
 
   const panel = rootDoc.createElement("section"); panel.id = PANEL_ID;
   panel.style.cssText = "position:fixed;right:10px;bottom:10px;z-index:2147483647;width:min(310px,calc(100vw - 20px));max-height:45vh;overflow:auto;background:#fff;color:#14202b;border:1px solid #cbd5e1;border-radius:10px;box-shadow:0 6px 24px #0004;padding:8px;font:12px/1.4 system-ui,sans-serif";
