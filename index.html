@@ -3112,24 +3112,25 @@
       if (!sinavlar || !sinavlar.length) {
         return '<div style="padding:16px;text-align:center;font-size:0.82rem;color:#64748b;">Sınav ortalaması kaydı bulunmuyor.</div>';
       }
-      return `<div class="exams-list">` + sinavlar.map((s) => {
+      return `<div class="exams-list"><div style="font-size:.76rem;color:var(--text-light)">Sınav bazında ortalama ve katılım özeti</div>` + sinavlar.map((s) => {
         const partPct = s.toplam ? Math.round((s.giren / s.toplam) * 100) : 0;
-        const avgW = Math.min(100, Math.max(0, Number(s.ort) || 0));
+        const hasAverage = s.ort !== null && s.ort !== undefined && s.ort !== "" && Number.isFinite(Number(s.ort));
+        const avgW = hasAverage ? Math.min(100, Math.max(0, Number(s.ort))) : 0;
         return `
           <div class="exam-item">
             <div class="exam-top">
               <div class="exam-name">
                 <span>${escapeHtml(s.ad)}</span>
-                <span class="exam-weight">${escapeHtml(s.oran)}</span>
+                ${s.oran ? `<span class="exam-weight">Ağırlık ${escapeHtml(s.oran)}</span>` : ""}
               </div>
               <div class="exam-metrics">
-                <span class="exam-part">${s.giren}/${s.toplam} (%${partPct})</span>
-                <span class="exam-avg">${fmtNum(s.ort)}</span>
+                <span class="exam-part">Katılım ${escapeHtml(String(s.giren ?? "—"))}/${escapeHtml(String(s.toplam ?? "—"))}${s.toplam ? ` (%${partPct})` : ""}</span>
+                <span class="exam-avg">Ortalama ${hasAverage ? fmtNum(s.ort) : "—"}</span>
               </div>
             </div>
-            <div class="exam-bar-track">
+            ${hasAverage ? `<div class="exam-bar-track" aria-label="Sınav ortalaması">
               <div class="exam-bar-fill" style="width:${avgW}%"></div>
-            </div>
+            </div>` : ""}
           </div>
         `;
       }).join("") + `</div>`;
