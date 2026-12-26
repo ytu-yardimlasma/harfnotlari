@@ -1771,6 +1771,7 @@
         <div class="field-group">
           <label class="field-label" for="sortSelect">Sıralama</label>
           <select id="sortSelect" class="select-input">
+            <option value="auto">Varsayılan (aramada en güncel)</option>
             <option value="code">Ders Kodu (A–Z)</option>
             <option value="avgDesc">Sınıf Ortalaması (Yüksek→Düşük)</option>
             <option value="avgAsc">Sınıf Ortalaması (Düşük→Yüksek)</option>
@@ -2686,7 +2687,7 @@
       document.getElementById("clearSimBtn").classList.toggle("visible", simScore !== null);
       document.getElementById("simActiveTag").style.display = simScore !== null ? "inline-flex" : "none";
 
-      const hasDrawerFilter = Boolean(termF || yearF || semesterF || instF || sortBy !== "code" || (isAdminMode && viewMode !== "available"));
+      const hasDrawerFilter = Boolean(termF || yearF || semesterF || instF || sortBy !== "auto" || (isAdminMode && viewMode !== "available"));
       document.getElementById("toggleFiltersBtn").classList.toggle("has-active", hasDrawerFilter);
 
       const hasFilter = Boolean(
@@ -2771,6 +2772,10 @@
       groups.sort((a, b) => {
         const repA = a.items[0];
         const repB = b.items[0];
+        if (sortBy === "auto" && q && !yearF && !termF) {
+          const recent = termSortScore(repB.donem) - termSortScore(repA.donem);
+          if (recent) return recent;
+        }
         if (sortBy === "avgDesc") {
           const vA = repA.ortalama !== null && repA.ortalama !== undefined ? Number(repA.ortalama) : -1;
           const vB = repB.ortalama !== null && repB.ortalama !== undefined ? Number(repB.ortalama) : -1;
@@ -3475,12 +3480,12 @@
         viewModeSelect.value = "available";
         termFilter.value = "";
         instructorFilter.value = "";
-        sortSelect.value = "code";
+        sortSelect.value = "auto";
         activeCategory = "all";
         activeSubSem = "";
         activeProgram = "all";
         studentShowMissing = false;
-        document.getElementById("yearPicker").value = document.getElementById("yearPicker").options[1]?.value || "";
+        document.getElementById("yearPicker").value = "";
         document.getElementById("semesterPicker").value = "";
         document.getElementById("instructorPicker").value = "";
         renderCategoryTabs();
@@ -3695,7 +3700,7 @@
         const terms = [...termFilter.options].map((option) => option.value).filter(Boolean);
         const years = [...new Set(terms.map((term) => term.match(/^(\d{4}-\d{4})\s+/)?.[1]).filter(Boolean))].sort((a, b) => Number(b.slice(0, 4)) - Number(a.slice(0, 4)));
         year.innerHTML = '<option value="">Tüm yıllar</option>' + years.map((value) => `<option value="${value}">${value}</option>`).join("");
-        year.value = years.includes(oldYear) ? oldYear : (years[0] || "");
+        year.value = years.includes(oldYear) ? oldYear : "";
         instructor.innerHTML = '<option value="">Tüm öğretim elemanları</option>' + [...instructorFilter.options].filter((option) => option.value).map((option) => `<option value="${option.value}">${option.textContent}</option>`).join("");
         applyFilters();
       };
